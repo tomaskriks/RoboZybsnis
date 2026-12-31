@@ -1,0 +1,26 @@
+name: Unpack source zip
+on:
+  push:
+    branches: [main]
+    paths: ['*.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          new="$RUNNER_TEMP/new"
+          zip=$(ls -- *.zip | sort -V | tail -1)
+          unzip -q "$zip" -d "$new"
+          test -f "$new/src/sw.js"
+          git rm -rq . ':!.github'
+          cp -r "$new/." .
+          v=$(grep -o "carsorter-v[0-9.]*" src/sw.js | head -1)
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Source ${v#carsorter-}"
+          git push
