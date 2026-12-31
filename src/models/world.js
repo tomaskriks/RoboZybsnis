@@ -1,5 +1,5 @@
 import { THREE, Kit, kit, geo, MAT, glowMat, group, gearPts, starPts, heartPts, sky, water, lights, U } from '../core/gfx.js';
-import { rng } from '../core/time.js';
+import { rng } from '../core/time.js'; import { LITE } from '../core/look.js';
 
 const TAU = Math.PI * 2, HALF = Math.PI / 2;
 /* ---------- reusable props: each draws into a Kit around the local origin ---------- */
@@ -100,7 +100,7 @@ export function ground(T) {
   const g = new THREE.Group();
   if (T.water) { const w = water(180, T.water[0], T.water[1]); w.position.y = -.35; g.add(w); }
   else if (T.ground != null) {
-    const pg = new THREE.PlaneGeometry(180, 180, 90, 90).rotateX(-Math.PI / 2); const n = pg.attributes.position.count, col = new Float32Array(n * 3), a = new THREE.Color(T.ground), b = a.clone().multiplyScalar(.86), q = new THREE.Color();
+    const pg = new THREE.PlaneGeometry(180, 180, LITE ? 45 : 90, LITE ? 45 : 90).rotateX(-Math.PI / 2); const n = pg.attributes.position.count, col = new Float32Array(n * 3), a = new THREE.Color(T.ground), b = a.clone().multiplyScalar(.86), q = new THREE.Color();
     for (let i = 0; i < n; i++) { const x = pg.attributes.position.getX(i), z = pg.attributes.position.getZ(i); const k = .5 + .5 * Math.sin(x * .35) * Math.cos(z * .3); q.copy(a).lerp(b, k); col.set([q.r, q.g, q.b], i * 3); }
     pg.setAttribute('color', new THREE.BufferAttribute(col, 3)); pg.deleteAttribute('uv');
     const m = new THREE.Mesh(pg, MAT.soft); m.position.y = -.12; m.receiveShadow = true; m.userData.own = true; g.add(m);
@@ -115,7 +115,7 @@ export function backdrop(scene, T, r = rng(5)) {
   if (T.floaty) for (let i = 0; i < 8; i++) { const m = kit(k => P.planet(k, r)).mesh(MAT.toy, false); m.position.set(r.r(-30, 30), r.r(-14, 18), r.r(-60, -25)); m.scale.setScalar(r.r(1, 2.6)); m.userData.spin = r.r(-.2, .2); far.add(m); }
   let motes = null;
   if (T.snow || T.motes) {
-    const n = 140, m = new THREE.InstancedMesh(geo.sph(.05, .4), glowMat(T.motes || 0xffffff, { transparent: true, opacity: .85 }), n), o = new THREE.Object3D(), d = Array.from({ length: n }, () => [r.r(-14, 14), r.r(0, 14), r.r(-26, -2), r.r(.5, 1.6), r() * 6]);
+    const n = LITE ? 60 : 140, m = new THREE.InstancedMesh(geo.sph(.05, .4), glowMat(T.motes || 0xffffff, { transparent: true, opacity: .85 }), n), o = new THREE.Object3D(), d = Array.from({ length: n }, () => [r.r(-14, 14), r.r(0, 14), r.r(-26, -2), r.r(.5, 1.6), r() * 6]);
     motes = { m, update(t, c) { d.forEach((q, i) => { let y = T.snow ? (q[1] - t * q[3] * .9) % 14 : q[1] * .6 + Math.sin(t * q[3] + q[4]) * .6; if (y < 0) y += 14; o.position.set(c.x + q[0] + Math.sin(t * .6 + q[4]) * .6, y, c.z + q[2]); o.scale.setScalar(q[3] * (T.motes ? .8 : 1)); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.instanceMatrix.needsUpdate = true; } };
     m.frustumCulled = false; scene.add(m);
   }
@@ -162,9 +162,9 @@ export function roadChunk(T, r, len = 24, decor = true) {
   if (T.dash != null) for (let z = -len / 2 + 1.5; z < len / 2; z += 4) for (const x of [-1.07, 1.07]) (T.glowEdge ? glow : k).add(geo.box(.16, .04, 1.6, .02), T.dash, [x, .012, z], null, 1, 0);
   for (let z = -len / 2 + 1, i = 0; z < len / 2; z += 2, i++) for (const s of [-1, 1]) (T.glowEdge ? glow : k).add(geo.box(.42, .34, 1.94, .12), T.edge[i % 2], [s * (W / 2 + .15), .05, z], null, 1, T.glowEdge ? 0 : .2);
   if (decor) for (const s of [-1, 1]) {
-    for (let z = -len / 2 + 2; z < len / 2; z += 4.8) decorate(deco, T, r, s * r.r(6.8, 8), z + r.r(-.5, .5), true);
-    for (let z = -len / 2 + 1; z < len / 2; z += 3.4) decorate(deco, T, r, s * r.r(4.3, 5.2), z + r.r(-.8, .8), false);
-    for (let z = -len / 2 + 3; z < len / 2; z += 7) decorate(deco, T, r, s * r.r(12, 16), z, true);
+    for (let z = -len / 2 + 2; z < len / 2; z += LITE ? 6 : 4.8) decorate(deco, T, r, s * r.r(6.8, 8), z + r.r(-.5, .5), true);
+    for (let z = -len / 2 + 1; z < len / 2; z += LITE ? 5 : 3.4) decorate(deco, T, r, s * r.r(4.3, 5.2), z + r.r(-.8, .8), false);
+    for (let z = -len / 2 + 3; z < len / 2; z += LITE ? 12 : 7) decorate(deco, T, r, s * r.r(12, 16), z, true);
   }
   motif(k, T, r, len); const g = group(k.mesh(MAT.soft, false, true)); if (deco.parts.length) g.add(deco.mesh(MAT.toy, true, false)); if (glow.parts.length) g.add(glow.mesh(MAT.glow, false)); return g;
 }

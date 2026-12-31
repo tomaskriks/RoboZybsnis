@@ -95,3 +95,15 @@ body:has(input:focus) #rot{display:none!important}
 @media(max-height:700px){.whob{margin-top:7px;font-size:17px;padding:3px 12px 3px 3px}.whob b{font-size:17px!important}.whob .pf{width:34px;height:34px}}
 .whos .who,.pl .who{clear:both}.whos h2{min-height:52px;padding-top:8px}
 @media(min-width:600px) and (min-height:900px){.whob{font-size:28px;margin-top:18px;padding:6px 22px 6px 6px;gap:12px}.whob b{font-size:28px!important}.whob .pf{width:60px;height:60px}.whob u{border-width:10px;border-top-width:12px;border-bottom:0}}
+/* low look: only movement and see-through are animated, nothing that has to be painted again for every frame */
+.lite .logo b,.lite .big,.lite .node .star,.lite .win .starb{animation:none}
+.lite .logo b{filter:none}
+.lite .hand{filter:none}
+.lite .node.lock button,.lite .part.out,.lite .stepb.out,.lite .panel.shop[data-mode=run] .go,.lite .go:disabled{filter:none}
+.lite .go:disabled,.lite .panel.shop[data-mode=run] .go{opacity:.6}
+.lite .track:has(.bad) .blk:not(.bad):not(.tip):not(.ghost){filter:none;opacity:.65}
+.lite .padb.hit{filter:none}
+.lite .blk.glow,.lite .blk.tip,.lite .num.glow,.lite .dial.want,.lite .part.glow,.lite .padb.glow,.lite .stepb.glow,.lite .go.glow,.lite .pull.glow{animation-name:badp;box-shadow:0 0 0 7px #ffe45c}
+.lite .go.ready{animation-name:badp;box-shadow:0 6px 0 #0d5e26,inset 0 4px 0 #ffffff80,0 0 0 7px #fff}
+.lite .panel[data-mode=edit] .slot.nxt{animation:none;box-shadow:inset 0 0 0 5px #ffe58a}
+.lite .blk.run,.lite .dial.run,.lite .slot.want{box-shadow:0 0 0 5px #fff,0 0 0 10px #ffe45c}

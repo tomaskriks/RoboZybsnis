@@ -16,7 +16,7 @@ const player = (d, used = []) => { const P = d && typeof d === 'object' ? d : {}
 const load = raw => { // before players existed the whole save was one child's progress: that becomes the first player
   const d = raw && typeof raw === 'object' ? raw : {}, s = d.set && typeof d.set === 'object' ? d.set : {}, list = Array.isArray(d.who) && d.who.length ? d.who.slice(0, MAX) : [{ ...d, unlock: s.unlock }], who = [];
   for (const q of list) who.push(player(q, who.map(x => x.face)));
-  return { who, cur: Number.isInteger(d.cur) && who[d.cur] ? d.cur : 0, set: { voice: ['rec', 'tts', 'off'].includes(s.voice) ? s.voice : 'rec', music: style(s.music, s.snd), sfx: style(s.sfx, s.snd), snd: 2 } };
+  return { who, cur: Number.isInteger(d.cur) && who[d.cur] ? d.cur : 0, set: { voice: ['rec', 'tts', 'off'].includes(s.voice) ? s.voice : 'rec', music: style(s.music, s.snd), sfx: style(s.sfx, s.snd), snd: 2, look: ['auto', 'high', 'low'].includes(s.look) ? s.look : 'auto', slow: s.slow === true } };
 };
 let all = load(null); try { all = load(JSON.parse(localStorage.getItem(KEY))); } catch { /* private mode or damaged: play from the start */ }
 // everybody sees the same settings object; "unlock" in it follows the player

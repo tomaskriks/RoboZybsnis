@@ -1,5 +1,5 @@
 // Parts shared by the two trucks and Jonė: the big wheel, the driver, her platform.
-import { THREE, Kit, kit, geo, MAT, colorMat, gearPts } from '../core/gfx.js';
+import { THREE, Kit, kit, geo, MAT, colorMat, gearPts, solid } from '../core/gfx.js';
 import { eyes, mouth } from './hero.js';
 const HP = Math.PI / 2, DARK = 0x262c38, STEEL = 0xc9d3e2, IRON = 0x566176, YEL = 0xffc91f, W = 0xffffff, CHEV = [[-.11, .15], [.03, .15], [.14, 0], [.03, -.15], [-.11, -.15], [0, 0]], R = .8;
 export function rigWheel(ring = YEL) {
@@ -36,7 +36,7 @@ export function truckBody(paint) {
       for (const x of [-.3, .3]) k.add(geo.cyl(.17, .13, .16, 20), DARK, [x, 3.26, -.62], [HP, 0, 0]).add(geo.tor(.16, .03), YEL, [x, 3.26, -.53], null, 1, 0);
     }).mesh(MAT.toy, true, true));
     b.add(kit(k => { for (const x of [-.3, .3]) k.add(geo.cyl(.135, .135, .05, 20), 0xfff0a0, [x, 3.26, -.53], [HP, 0, 0], 1, 0); }).mesh(MAT.glow, false));
-    const gl = new THREE.Mesh(geo.box(1.14, .4, .03, .01), new THREE.MeshStandardMaterial({ color: 0xbfe8ff, transparent: true, opacity: .25, roughness: .1 })); gl.position.set(0, 2.16, .32); gl.rotation.x = -.4; b.add(gl);
+    const gl = new THREE.Mesh(geo.box(1.14, .4, .03, .01), solid({ color: 0xbfe8ff, transparent: true, opacity: .25, roughness: .1 })); gl.position.set(0, 2.16, .32); gl.rotation.x = -.4; b.add(gl);
     b.driver = girl(true); b.driver.position.set(.31, 1.94, -.12); b.driver.scale.setScalar(1.18); b.add(b.driver);
     b.add(kit(k => k.add(geo.tor(.17, .03), DARK, [0, 0, 0], null, 1, 0).add(geo.box(.3, .04, .03, .01), YEL, [0, 0, 0], null, 1, 0)).mesh(MAT.toy).translateX(.31).translateY(2.2).translateZ(.2).rotateX(-.5));
     b.add(kit(k => { for (const x of [-1, 1]) k.add(geo.cyl(.08, .08, .8, 14), STEEL, [x * .66, 2.3, -1.3]).add(geo.cyl(.11, .11, .42, 14), IRON, [x * .66, 2.2, -1.3]).add(geo.cyl(.08, .08, .24, 14), STEEL, [x * .66, 2.77, -1.36], [-.6, 0, 0]); }).mesh(MAT.metal));

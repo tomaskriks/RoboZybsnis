@@ -1,5 +1,5 @@
 // The 3D side of every puzzle. An arena knows how to show a stage, play one step, fail kindly and reset.
-import { THREE, Kit, kit, geo, MAT, group, glowMat, colorMat, starPts, gearPts, patch, canvasTex, sprite, fit } from '../core/gfx.js'; import { ease, rng, lerp } from '../core/time.js'; import { THEMES, P, decorate } from '../models/world.js'; import { moves, leap, bonk, resetPose } from '../models/hero.js'; import { Critter, Lauzytojas } from '../models/cast.js'; import { iconImage, COLORS } from '../ui/icons.js';
+import { THREE, Kit, kit, geo, MAT, group, glowMat, colorMat, starPts, gearPts, solid, canvasTex, sprite, fit } from '../core/gfx.js'; import { ease, rng, lerp } from '../core/time.js'; import { THEMES, P, decorate } from '../models/world.js'; import { moves, leap, bonk, resetPose } from '../models/hero.js'; import { Critter, Lauzytojas } from '../models/cast.js'; import { iconImage, COLORS } from '../ui/icons.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
 /* holographic label: number, icon or question mark */
@@ -12,7 +12,7 @@ export function label(what, size = 1.1, color = '#0fb8d6') {
 export function holoGrid(w, d) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: 2, blending: THREE.AdditiveBlending, uniforms: { k: { value: 0 }, o: { value: 0 }, sz: { value: new THREE.Vector2(w, d) } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 v;uniform float k,o;uniform vec2 sz;void main(){vec2 p=v*sz;vec2 g=abs(fract(p)-.5);float l=smoothstep(.44,.49,max(g.x,g.y));float s=v.y-k*1.15;float a=l*.75*step(s,0.)+smoothstep(.09,0.,abs(s));vec2 e=smoothstep(vec2(0.),vec2(.08),v)*smoothstep(vec2(0.),vec2(.08),1.-v);gl_FragColor=vec4(vec3(.25,.95,1.)*a*o*e.x*e.y,1.);}' })); m.userData.own = m.userData.ownMat = true; m.renderOrder = 5; return m;
 }
-const greyMat = () => { const u = { value: 1 }, m = patch(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .5, envMapIntensity: .6 }), s => { s.uniforms.uGrey = u; s.fragmentShader = 'uniform float uGrey;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb=mix(diffuseColor.rgb,(vec3(dot(diffuseColor.rgb,vec3(.3,.5,.2)))*.42+.42)*vec3(.95,.92,1.06),uGrey);'); }); m.grey = u; return m; };
+const greyMat = () => { const u = { value: 1 }, m = solid({ vertexColors: true, roughness: .5, envMapIntensity: .6 }, { grey: u }); m.grey = u; return m; };
 
 /* ---------- obstacles ---------- */
 const PAINTC = [0xe5261d, 0xffc22e, 0x4aa8ff, 0x5fd068, 0x1f6fe8, 0xff8a3d];

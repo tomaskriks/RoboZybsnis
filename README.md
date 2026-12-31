@@ -1,6 +1,6 @@
 # Žybsnis: kodo kelionė
 
-**Current version: 1.1.0** (31 December 2026)
+**Current version: 1.2.0** (31 December 2026)
 
 A coding adventure for children aged 3–7, in Lithuanian, for phones and tablets held upright.
 Žybsnis is an off-road rescue rig that turns into a mech. The journey has 22 levels in one line: 9 robot levels
@@ -56,6 +56,14 @@ Set up once: Settings → Pages → Source: **GitHub Actions**. To build again w
 Games on the same GitHub Pages address share the browser's storage. This game only touches its own data, and puts its offline copy
 back when another game has cleared it.
 
+## Two looks: nicer and faster
+
+Parents' settings → **Vaizdas**: *Automatiškai*, *Gražesnis* (nicer) or *Greitesnis* (faster). The choice belongs to the device. The line below it shows
+the look in use and the frames per second. Automatic picks by the graphics chip, and changes to the faster look if the title screen runs slowly.
+
+The faster look (`src/core/look.js`, `LITE` in `gfx.js`) works out light per corner instead of per pixel, draws soft spots instead of shadows, uses simpler
+shapes, water and sky, and lowers the sharpness if that is still not enough. For tests, `?look=low` or `?look=high` in the address forces one.
+
 ## Work on the code
 
     npm install
@@ -91,5 +99,6 @@ Two music tracks were made with the AI model ACE-Step 1.5 (MIT), two are compose
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.2.0 | 2026-12-31 | A faster look for slow tablets, chosen automatically or in the parents' settings. Shapes use far fewer corners in both looks |
 | 1.1.0 | 2026-12-31 | Levels on the map are numbered 1 to 22. Parts are named out loud when tapped. The offline copy repairs itself. Up to four players. Game as one file or four files |
 | 1.0.0 | 2026-12-30 | First complete version |

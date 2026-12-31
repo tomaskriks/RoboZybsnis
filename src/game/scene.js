@@ -1,8 +1,8 @@
-import { THREE, CamRig, dispose, renderer, camera, U, view, applyOffset } from '../core/gfx.js'; import { Timeline, ease } from '../core/time.js'; import { FX } from '../core/fx.js'; import { voice } from '../core/voice.js'; import { sfx } from '../core/audio.js';
+import { THREE, CamRig, dispose, renderer, camera, U, view, applyOffset, spot } from '../core/gfx.js'; import { LITE } from '../core/look.js'; import { Timeline, ease } from '../core/time.js'; import { FX } from '../core/fx.js'; import { voice } from '../core/voice.js'; import { sfx } from '../core/audio.js';
 let skipN = 0; // automated tests may draw only every n-th frame
 export class Scene {
   constructor(game) { this.game = game; this.s = new THREE.Scene(); this.tl = new Timeline(); this.cam = new CamRig(); this.fx = new FX(this.s); this.t = 0; this.actors = []; this.sfx = sfx; view.panel = 0; view.top = 0; U.bend.value = 0; }
-  actor(a) { this.actors.push(a); this.s.add(a); return a; }
+  actor(a) { if (LITE && !a.spot) { const b = new THREE.Box3().setFromObject(a), r = Math.min(b.max.x - b.min.x, b.max.z - b.min.z) * .62; if (r > .2 && r < 6) a.add(a.spot = spot(r)); } this.actors.push(a); this.s.add(a); return a; }
   say(id, o) { return this.tl.guard(voice.say(id, o)); }
   tick(dt) { this.t += dt; this.tl.update(dt); if (this.tl.dead) return; this.actors.forEach(a => a.update(dt)); this.update && this.update(dt); const h = this.hero; if (h?.driver) { h.driver.talk = voice.speaking && voice.who === 'j'; if (this.jone?.seat) this.jone.seat(h, dt); } this.fx.update(dt); this.cam.apply(dt); this.world && this.world.update(dt, this.t, camera.position); if (!(this.game.skip && ++skipN % this.game.skip)) renderer.render(this.s, camera); }
   // tap Jonė: she says the task again. Tap Žybsnis: he giggles and hops.
