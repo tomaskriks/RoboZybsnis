@@ -8,4 +8,4 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.al
 const heal=()=>caches.open(C).then(async c=>{for(const f of F)if(!(await c.match(f)))await c.add(new Request(f,{cache:'reload'}));}).catch(()=>{});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;if(e.request.mode==='navigate')e.waitUntil(heal());e.respondWith(caches.match(e.request,{ignoreSearch:true,ignoreVary:true}).then(r=>r||fetch(e.request).catch(()=>e.request.mode==='navigate'?caches.match('./'):Response.error())))});
 `); } });
-export default defineConfig({ base: './', build: { outDir: process.env.OUT || 'dist', emptyOutDir: true, target: 'es2020', chunkSizeWarningLimit: 1500, assetsInlineLimit: 0 }, plugins: [sw()] });
+export default defineConfig({ base: './', define: { __VERSION__: JSON.stringify(JSON.parse(fs.readFileSync('package.json')).version) }, build: { outDir: process.env.OUT || 'dist', emptyOutDir: true, target: 'es2020', chunkSizeWarningLimit: 1500, assetsInlineLimit: 0 }, plugins: [sw()] });

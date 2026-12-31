@@ -86,5 +86,8 @@ Approved by the family, pictures in `concept/`. Don't change looks or names with
   black in the faster look, because that scene has no lights. Measured on a software renderer at 600×1000, 1.33 sharpness: about 180 ms per frame in the nicer
   look, about 18 ms in the faster one. Not yet measured on a real slow tablet.
 - **Offline copy:** another game on the same address may clear every saved copy when it updates, so `sw.js` puts ours back when the page is opened.
+- **Updates:** browsers look for a new `sw.js` only when the game is opened, and the new version shows up the time after that. The button in the settings
+  (`src/core/update.js`) does it at once. It never restarts the game by itself: a parent taps *Paleisti naują versiją*. If a download breaks off, the old
+  version stays whole.
 - **Single file:** `tools-single.mjs` puts the sounds into the page as base64; `src/core/files.js` finds them there or beside the page.
 - Testing was done in Chromium at phone and tablet sizes, not on a set of real devices.

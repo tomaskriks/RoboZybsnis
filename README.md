@@ -1,6 +1,6 @@
 # Žybsnis: kodo kelionė
 
-**Current version: 1.2.0** (31 December 2026)
+**Current version: 1.3.0** (31 December 2026)
 
 A game in Lithuanian for children aged 3–7 that teaches first steps in programming and simple physics. It runs in the browser on phones
 and tablets held upright, installs like an app and works offline. Žybsnis is an orange off-road truck that turns into a robot;
@@ -77,12 +77,16 @@ Tap the gear on the title screen and hold the button for two seconds.
 | Garso efektai (sounds) | real, powerful, earlier, off | device |
 | Vaizdas (look) | automatic, nicer, faster | device |
 | Žaidimas (game) | open all levels, erase progress | player |
+| Versija (version) | check for updates | device |
 
 Many iPhones and iPads have no Lithuanian system voice, so the recorded voice is the default.
 
 **Vaizdas:** *Greitesnis* is for slow tablets. It works out light per corner instead of per pixel, draws soft spots instead of shadows, uses simpler
 shapes, water and sky, and lowers the sharpness if that is still not enough. *Automatiškai* picks by the graphics chip and moves to the faster look if
 the title screen runs slowly. The line below the buttons shows the look in use and the frames per second. A new choice starts when the settings are closed.
+
+**Versija** shows the installed version. *Tikrinti, ar yra naujinių* looks for a newer one, downloads it and offers to start it right away; progress is kept.
+The button is there only where the game can be installed: not in the one-file version and not when the game is shown inside another page.
 
 ## Installing
 
@@ -110,7 +114,7 @@ runs `npm test`, builds the game and puts it on GitHub Pages.
 1. Raise `version` in `package.json` and `package-lock.json`, and update this file ([how](#keeping-this-file-up-to-date)).
 2. Run the tests, then zip the source (without `node_modules` and `dist`) as `zybsnis-source-<version>.zip`.
 3. Upload it to the main page of this repository. The commit "Source v<version>" appears first, then the new game goes online.
-4. Installed games switch to the new version the second time they are opened with internet.
+4. Installed games switch to the new version the second time they are opened with internet, or at once with Tėvams → **Versija** → *Tikrinti, ar yra naujinių*.
 
 **Set up once:** Settings → Pages → Source: **GitHub Actions**. To build again without a new zip: Actions → Žybsnis → Run workflow.
 The workflow file itself is never replaced by a zip; change it directly on GitHub.
@@ -136,6 +140,7 @@ Playthrough tests need Playwright with Chromium and a running preview:
     test/shops.sh phone star         # all 13 workshops with star rounds; also: small, tablet, tiny
     node test/first.mjs phone        # a new player, taps only
     node test/hints.mjs phone 1,2,3  # help after repeated mistakes
+    node test/update.mjs dist phone  # the update button: old and new version, slow, failed and no internet (needs only a build)
     node test/shots.mjs OUT phone …  # screenshots
 
 `URL` sets another address. `URL="http://localhost:4173/?look=low"` plays in the faster look, `?look=high` in the nicer one.
@@ -143,7 +148,7 @@ Playthrough tests need Playwright with Chromium and a running preview:
 | Path | Contents |
 |---|---|
 | `src/main.js` | start-up, moving between screens, speed check |
-| `src/core` | `gfx.js` 3D setup, shapes, materials, light, sky, water; `look.js` nicer or faster; `fx.js` particles; `audio.js` music and sounds, `classic.js` the first soundtrack; `voice.js`; `save.js` players and settings; `files.js` where sounds are read from; `time.js` timelines |
+| `src/core` | `gfx.js` 3D setup, shapes, materials, light, sky, water; `look.js` nicer or faster; `fx.js` particles; `audio.js` music and sounds, `classic.js` the first soundtrack; `voice.js`; `save.js` players and settings; `files.js` where sounds are read from; `update.js` version and updates; `time.js` timelines |
 | `src/models` | `hero.js` Žybsnis, `cast.js` the others, `parts.js` and `gadgets.js` things they use, `world.js` themes and scenery, `digits.js` solid numbers |
 | `src/game` | `stops.js` order of the levels; `hub.js` title, garage, map, celebration; `drive.js`, `transform.js` |
 | | robot levels: `levels.js` every puzzle, `sim.js` the rules, `code.js` how a puzzle runs, `arenas.js` their sets |
@@ -174,6 +179,7 @@ Newest first.
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.3.0 | 2026-12-31 | The settings show the version and have a button that checks for updates |
 | 1.2.0 | 2026-12-31 | A faster look for slow tablets, chosen automatically or in the settings. Shapes use far fewer corners in both looks. The play button works from the first moment |
 | 1.1.0 | 2026-12-31 | Levels on the map are numbered 1 to 22. Parts are named out loud when tapped. Up to four players. The offline copy repairs itself. The game as one file or four files |
 | 1.0.0 | 2026-12-30 | First complete version |
