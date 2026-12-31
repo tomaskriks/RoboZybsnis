@@ -1,0 +1,58 @@
+name: Žybsnis
+on:
+  push:
+    branches: [main]
+    paths: ['zybsnis-source-*.zip']
+  workflow_dispatch:
+concurrency:
+  group: zybsnis
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Replace the source with the uploaded zip
+        run: |
+          set -e
+          zip=$(ls -- zybsnis-source-*.zip 2>/dev/null | sort -V | tail -1)
+          if [ -z "$zip" ]; then echo "No new zip, building what is here"; exit 0; fi
+          new="$RUNNER_TEMP/new"
+          unzip -q "$zip" -d "$new"
+          test "$(jq -r .name "$new/package.json")" = zybsnis
+          test -f "$new/src/main.js"
+          test -f "$new/public/voice/voice.bin"
+          rm -rf "$new/.github"
+          git rm -rq . ':!.github'
+          cp -r "$new/." .
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Source v$(jq -r .version package.json)"
+          git push
+  publish:
+    needs: unpack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: pages
+        uses: actions/deploy-pages@v5
