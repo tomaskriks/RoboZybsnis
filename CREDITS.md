@@ -24,11 +24,31 @@ Every recording below is CC0 (free, no credit required); the list is a thank-you
 
 ## Music
 
-Everything recorded is CC0 1.0 (no credit required; given anyway).
-- Drums: Virtuosity Drums, github.com/sfzinstruments/virtuosity_drums (B, B2; kick and crash in C, D)
-- Guitars: Black And Green Guitars, Karoryfer Lecolds, recorded by Brian Wood, github.com/sfzinstruments/karoryfer.black-and-green-guitars (B, B2)
-- Bass: Growlybass, Karoryfer Lecolds, github.com/sfzinstruments/karoryfer.growlybass (B, B2)
-- Claps, freesound.org: 561119 and 561089 Sorinious_Genious, 789991 randbsoundbites, 463688 Landau00, 860150 G.M_Isaac, 208875 adammusic18, 151219 OwlStorm (B, B2, C, D)
-- Engine, freesound.org: 146832 Ears68, V8 hot rod (B, B2, C, D)
-- AI model for C and D: ACE-Step 1.5 XL turbo, MIT licence, huggingface.co/ACE-Music/acestep-v15-xl-turbo-diffusers (its text encoder Qwen3-Embedding-0.6B is Apache 2.0)
-Used only for checking, not in the music: CLAP htsat-fused (Apache 2.0), AST AudioSet (BSD-3), CED-base and Zipformer AudioSet taggers from the sherpa-onnx releases, CC0 reference clips from freesound.org (calib/).
+Four new tracks. `band` and `dance` were composed for this game and are played by recorded instruments. `theme` and `electro` were made with an AI model,
+with recorded claps, drums and engine added. The recordings are CC0 1.0 (no credit required; given anyway).
+
+- Drums: Virtuosity Drums, github.com/sfzinstruments/virtuosity_drums (band, dance; kick, crash and hi-hat in theme, electro)
+- Guitars: Black And Green Guitars, Karoryfer Lecolds, recorded by Brian Wood, github.com/sfzinstruments/karoryfer.black-and-green-guitars (band, dance)
+- Bass: Growlybass, Karoryfer Lecolds, github.com/sfzinstruments/karoryfer.growlybass (band, dance)
+- Claps, freesound.org: 561119 and 561089 Sorinious_Genious, 789991 randbsoundbites, 463688 Landau00, 860150 G.M_Isaac, 208875 adammusic18, 151219 OwlStorm (all four)
+- Engine, freesound.org: 146832 Ears68, V8 hot rod (all four)
+- AI model for theme and electro: ACE-Step 1.5 XL turbo, MIT licence, huggingface.co/ACE-Music/acestep-v15-xl-turbo-diffusers (its text encoder Qwen3-Embedding-0.6B is Apache 2.0)
+
+The rock and the first soundtrack, and their sound effects, are made entirely by this project's own code (`tools-music.py`, `src/core/classic.js`).
+
+Used only for checking, not in the music: CLAP htsat-fused (Apache 2.0), AST AudioSet (BSD-3), CED-base and Zipformer AudioSet taggers from the sherpa-onnx releases, CC0 reference clips from freesound.org.
+
+## Voice
+
+Computer generated with Supertonic 3 (MIT); no real person was recorded. Used only for checking the clips: Whisper speech recognition and a Lithuanian letter aligner.
+Word stress comes from phonology_engine.
+
+## Font and code
+
+- Baloo 2, SIL Open Font License 1.1, from the package @fontsource/baloo-2
+- three.js, MIT licence
+- Vite (only for building), MIT licence
+
+## Characters and levels
+
+Made for this game.

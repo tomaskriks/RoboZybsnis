@@ -1,59 +1,90 @@
-# Decisions behind this version
+# Decisions and their reasons
 
-## Characters (approved by the family, pictures in concept/)
-- **Žybsnis** (was Burzgis): orange truck, big round wheels, no mudguards, no eyebrows, round eyes in the corners of the front, wide grille, big toothy smile in the bumper, open cockpit, roll bar with two lamps → `concept/v2-close.png`, `v2-front.png`, `v5-pair.png`. Robot: `v5-robot.png`.
-- **Jonė**: racing driver, grey suit and helmet with purple accents, brown braids → `v5-robot.png`. Drives the truck; stands on a platform at the side when he is a robot.
-- **Laužytojas** (was Griozdas): blue truck, black roof, tall steel radiator with vertical slots, no yellow/black strip under the bumper, crane arms, uneven eyes, crooked smile → `v5-pair.png`, `v5-grio.png`, `v5-gfront.png`. Smaller where Žybsnis is a robot.
+What was decided while making the game and why, so that a later change doesn't undo it by accident. "The family" are the parents and children the game
+was made for; their choices stand unless they change them. How the game works and how to build it is in [README.md](README.md).
+
+## Characters
+
+Approved by the family, pictures in `concept/`. Don't change looks or names without asking.
+
+- **Žybsnis** (first called Burzgis; the save key `burzgis1` and the cache name keep that word so that nobody loses progress): orange truck, big round
+  wheels, no mudguards, no eyebrows, round eyes in the corners of the front, wide grille, big toothy smile in the bumper, open cockpit, roll bar with two
+  lamps → `v2-close.png`, `v2-front.png`, `v5-pair.png`. Robot → `v5-robot.png`, `v2-robot.png`.
+- **Jonė**: racing driver, grey suit and helmet with purple accents, brown braids → `v5-robot.png`. Drives the truck; stands on a platform at the side
+  when he is a robot.
+- **Laužytojas** (first called Griozdas, still `griozdas` in the code): blue truck, black roof, tall steel radiator with vertical slots, no yellow/black
+  strip under the bumper, crane arms, uneven eyes, crooked smile → `v5-pair.png`, `v5-grio.png`, `v5-gfront.png`. Smaller where Žybsnis is a robot.
+- **Agurkėlis**: a cucumber with a hard hat, the comic relief of the workshops. Always sure of himself, usually wrong.
 - Forms: Žybsnis, Žybsniui; Laužytojas, Laužytojau.
-- The game is private and will not be shared (family's decision). Looks and names are settled: reviewers do not comment on similarity to existing shows or trademarks.
 
-## Workshops
-- Sling: dotted path + landing ring while pulling, same formula as the throw (`land`, `fly`). Star round: first half only.
-- Cheese: dotted roll path + ghost cheese (`stop`). Star round: only a ghost where the last try stopped.
-- Tank: one line = 10 litres, buckets 10 and 20, running total said aloud.
-- Length: counting ends with the unit ("Penki metrai!"), "5 m" on the gap and on the planks.
-- Sled: Žybsnis carries it up, everybody rides down, in every round. Slippery on the way up = they slide back; rough on the way down = the sled sticks.
-- Canyon: every bridge fails in its own way; a square bridge holds a short gap, not a long one. The first time it falls, Jonė shows why (square leans, triangle does not, a diagonal bar helps).
+## Map and levels
 
-## Voice: dictionary stress on every word
-- Source: `tools_stress.py` (phonology_engine, offline), never memory. Choices of the family and words that depend on the meaning are in FIX there: Láužytojas, Žýbsnis, págalvių, págalves, spragė́siai, spragė́sių, krumpliáratis (same as the dictionary).
-- `tools-voice.py` writes the stress as an accent into the text for the voice, tries several ways of marking with several takes, and measures each take (`tools_align.py`): the stressed syllable should be the long, bright one. The measure is a guide for choosing between takes, not a proof: on takes with a known stress it finds the right syllable in about 7 of 10 words (4 of 10 by chance).
+- All 22 stops are levels with a number, no icons; a closed one keeps its number and gets a small lock. Workshops are ordinary levels for the player,
+  the word lives only in the code.
+- Workshops can't be skipped. The finale opens last.
+- Players are chosen by a grown-up on the title screen, so that needs no voice lines. Renaming and deleting only in the parents' settings.
 
-## Review round 1 (game designer): what changed and why
-- Paper and plank decks are built in slices so that they really bend; paper folds into a V, a plank bows, squares lean over.
-- The water in the tank is a thin sheet behind the front glass, so its level reads correctly against the lines.
-- After a mistake something stays visible: a dashed line in the tank, a dotted ring under the slingshot, a red mark on the wrong part, the ghost cheese.
-- After a mistake a tapped part replaces the wrong one. The green button only pulses again once something has changed.
-- First tasks ask ("Ar popierius išlaikys? Išbandyk!") instead of giving the rule away.
-- The square/triangle demonstration always plays once: after a fallen square, or at the end of the first visit.
-- Cheese help (the family decided): round 1 shows path and stopping place, round 2 half of the path, round 3 and the star round only where the last try stopped.
-- The cheese ramp never gets steeper than 35° (the family: a wall would not roll the cheese far).
-- Sled workshop: tapping a surface makes Jonė say its name (Smėlis, Kilimas, Žvyras, Sviestas, Muilas, Ledas).
-- **Every part that is picked is named out loud** (user request): floating things („Čia rąstas.“), pumpkins, gears, pulleys and bridge parts by name, planks by length („Trys metrai!“), buckets by litres („Dešimt litrų!“). Drums, forces, ramps and wires have no names: their sound or movement is the answer. In the big tidy-up Jonė already names what to look for, so a tap there only answers right or wrong.
-- **Map:** all 22 stops are levels with a number, no icons; a closed one keeps its number and gets a small lock (user request).
-- **GitHub Pages:** another game on the same address may clear every saved copy when it updates, so `sw.js` puts ours back when the page is opened.
+## Help and mistakes (all levels)
 
-## Review rounds 2 and 3 (tester, game designer, art director, voice check, design match)
-- One rule after a mistake: voice, red mark and hand always speak about the same thing. The hand points at the marked part or block, and at the green button only after something has changed.
-- Two wrong parts: once the first is right, the mark moves on to the second. If the new part is wrong too, nothing is marked: only the test tells.
+- One rule after a mistake: voice, red mark and hand always speak about the same thing. The hand points at the marked part or block, and at the green
+  button only after something has changed. The green button only pulses again then, too.
+- Something stays visible after a mistake: a dashed line in the tank, a dotted ring under the slingshot, a red mark on the wrong part, the ghost cheese.
+- A tapped part then replaces the wrong one. With two wrong parts the mark moves on to the second once the first is right; if the new part is wrong too,
+  nothing is marked and only the test tells.
 - After the demonstration (4th mistake) the hand shows the right part itself (`guide`).
-- Tasks that speak about the start ("Will the butter hold?") are dropped as soon as the child has changed something (`task`).
 - Too many equal blocks: always the last one is marked (`nextFix`).
-- Number box: the hand sweeps over all numbers, it never rests on one. After a wrong number the box opens again.
-- Lighthouse: a hidden beat turns over as soon as it has been drummed correctly.
-- Wire: the white frame is there from the first mistake on ("turn this piece").
-- Level 3 win: the odd shadow at the edge was left on purpose.
+- Number box: the hand sweeps over all numbers and never rests on one. After a wrong number the box opens again.
+- First tasks ask ("Ar popierius išlaikys? Išbandyk!") instead of giving the rule away. Such a line is dropped once the child has changed something (`task`).
+- **Every part that is picked is named out loud**: floating things („Čia rąstas.“), pumpkins, gears, pulleys, bridge parts and sled surfaces by name, planks by
+  length („Trys metrai!“), buckets by litres („Dešimt litrų!“). Drums, forces, ramps and wires have no names: their sound or movement is the answer. In the
+  tidy-up Jonė already names what to look for, so a tap there only answers right or wrong.
 
-## Voice: the family's ear goes above the measurements
-- After listening (15 doubtful lines): "ìlga" and "tikraĩ" stressed as the family says them; "metrai" is written "mętrai" for the voice (`FIRST` in `tools-voice.py`), otherwise it says "mietrai".
-- `tools_tidy.py` shortens long pauses inside a clip. Order: `tools_stress.py` → `tools-voice.py` → `tools_tidy.py` → `tools-pack.mjs`.
-- **Metre lines:** the user likes the word "metrai" in "Trys metrai!". "Keturi metrai!" is joined from a new "Keturi" and that word, inside the hum of the "m". Speech recognition writes "mentrai" even for the liked clip, so it cannot judge this word.
-- **Music and sounds (user's picks):** main theme = AI guitar rock (`theme`); all four tracks are used, see `TRACK` in `src/core/audio.js`. Real effects: rev B, boost B, crush B, bolt C, smash C, splash C, drop B, slide B, jump B, land C, pillow C, pop B, win B. The robot transformation keeps the earlier sound. The rock and the first soundtrack stay as choices in the settings. An old save with "rock" moves to the new sounds once (`snd: 2`), because rock was only the default then.
-- **Metre lines, second round:** "metrai" from "Trys metrai!" is now joined into du, keturi, penki, šeši and septyni; all of these are the user's picks.
-- **Length workshop, bridge too long:** the user found it unclear why too long is wrong. Now the plank stays leaning on the tree, the extra part blinks red and Jonė says "Netelpa! Atsirėmė į medį." before the joke.
-- **Stuck block (user's phone, level 5):** a finger lift that never reached the page left the block hanging and locked the panel. `watchLift` in `src/ui/press.js` now puts it back (next touch, app switch, or 8 quiet seconds); used by both panels, the map has the same guard.
-- **Sling:** the parcel itself can be pulled too (user's wish), left and/or down; the slider below still works and moves along.
-- **Drum workshop:** the user could not hear the tune over the music (measured: drums 5 dB below it). `music.hush(true)` lowers the music by 18 dB from the task until the win; drums are 3 dB louder (`drum`).
-- **Players:** up to four, chosen by a grown-up on the title screen (the user: no voice lines needed for this). `src/core/save.js` keeps `{v:2, cur, who:[...], set}` under the same key; an old save becomes player 1. Sound settings are shared, "all levels open" is per player. Renaming and deleting only in the parents' settings (`src/ui/who.js`).
-- **Single file:** `node tools-single.mjs` after a build writes `single/zybsnis.html` (everything inside) and `single/pwa` (4 files, installable and offline). Sounds sit in the page as base64, `src/core/files.js` finds them there or beside the page.
-- **Two looks (user request, slow tablet):** new materials must be made with `solid`, `colorMat` or `glowMat` from `gfx.js`, so both looks get them; a bare `MeshStandardMaterial` is black in the faster look because that scene has no lights. Measured on a software renderer at 600×1000, 1.33 sharpness: about 185 ms per frame before, about 16 ms in the faster look.
+## Single workshops
+
+- **Length:** counting ends with the unit ("Penki metrai!"), "5 m" on the gap and on the planks. A plank that is too long stays leaning on the tree, the
+  extra part blinks red and Jonė says "Netelpa! Atsirėmė į medį."; without that it was unclear why too long is wrong.
+- **Cheese:** dotted roll path and ghost cheese (`stop`). Round 1 shows path and stopping place, round 2 half of the path, round 3 and the star round only
+  where the last try stopped. The ramp never gets steeper than 35°: a wall would not roll the cheese far.
+- **Tank:** one line = 10 litres, buckets 10 and 20, the running total is said aloud. The water is a thin sheet behind the front glass, so its level reads
+  correctly against the lines.
+- **Sling:** dotted path and landing ring while pulling, same formula as the throw (`land`, `fly`); in the star round only the first half. The parcel itself
+  can be pulled, left or down; the slider below moves along.
+- **Wire:** the white frame ("turn this piece") is there from the first mistake on.
+- **Sled:** Žybsnis carries it up and everybody rides down, in every round. Slippery on the way up: they slide back. Rough on the way down: the sled sticks.
+- **Lighthouse:** `music.hush(true)` lowers the music by 18 dB from the task until the win and the drums are 3 dB louder, because the tune could not be heard.
+  A hidden beat turns over as soon as it has been drummed correctly.
+- **Canyon:** every bridge fails in its own way: paper folds into a V, a plank bows, squares lean over (decks are built in slices so that they really bend).
+  A square bridge holds a short gap, not a long one. The demonstration (square leans, triangle does not, a diagonal bar helps) always plays once: after a
+  fallen square, or at the end of the first visit.
+
+## Voice
+
+- **The dictionary decides the stress of every word** (`tools_stress.py`, phonology_engine, offline), never memory. The family's ear goes above the dictionary
+  and above every measurement. Their choices and words that depend on the meaning are in `FIX` there: Láužytojas, Žýbsnis, págalvių, págalves, spragė́siai,
+  spragė́sių, il̃ga (in „Ilga eilė!“).
+- `tools-voice.py` writes the stress as an accent into the text, tries several ways of marking with several takes, and measures each take
+  (`tools_align.py`). The measure is a guide for choosing, not a proof: on takes with a known stress it finds the right syllable in about 7 of 10 words
+  (4 of 10 by chance).
+- **"Metrai"** is written "mętrai" for the voice (`FIRST`), otherwise it says "mietrai". The word from "Trys metrai!" is joined into du, keturi, penki, šeši and
+  septyni; all were picked by the family. Speech recognition writes "mentrai" even for the liked clip, so it can't judge this word.
+- **Very short words come out unclear alone** (kamuolys, statinė, akmuo). In a small phrase they are clear: "Čia kamuolys."
+
+## Music and sounds
+
+- The family picked them from samples. Main theme = guitar rock (`theme`); all four new tracks are used, see `TRACK` in `src/core/audio.js`. The robot
+  transformation keeps its earlier sound.
+- The rock and the first soundtrack stay as choices in the settings. An old save with "rock" moves to the new sounds once (`snd: 2`), because rock was only
+  the default then.
+
+## Technical
+
+- **Saves** (`src/core/save.js`): `{v:2, cur, who:[...], set}`. A save from before there were players becomes player 1. Sound and look settings are shared,
+  "all levels open" is per player. Damaged data falls back to a fresh value.
+- **Lost finger lift:** on a real phone a lift that never reached the page left a block hanging and locked the panel. `watchLift` in `src/ui/press.js` puts it
+  back at the next touch, app switch or after 8 quiet seconds. Used by both panels; the map has the same guard.
+- **Two looks:** new materials must be made with `solid`, `colorMat` or `glowMat` from `gfx.js`, so that both looks get them. A bare `MeshStandardMaterial` is
+  black in the faster look, because that scene has no lights. Measured on a software renderer at 600×1000, 1.33 sharpness: about 180 ms per frame in the nicer
+  look, about 18 ms in the faster one. Not yet measured on a real slow tablet.
+- **Offline copy:** another game on the same address may clear every saved copy when it updates, so `sw.js` puts ours back when the page is opened.
+- **Single file:** `tools-single.mjs` puts the sounds into the page as base64; `src/core/files.js` finds them there or beside the page.
+- Testing was done in Chromium at phone and tablet sizes, not on a set of real devices.

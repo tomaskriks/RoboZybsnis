@@ -2,103 +2,178 @@
 
 **Current version: 1.2.0** (31 December 2026)
 
-A coding adventure for children aged 3–7, in Lithuanian, for phones and tablets held upright.
-Žybsnis is an off-road rescue rig that turns into a mech. The journey has 22 levels in one line: 9 robot levels
-(a drive, a transformation, three coding puzzles, an optional star puzzle) and 13 building levels between them
-(finding things, length, weight, ramps, gears, floating, volume, force, circuits, friction, pulleys,
-patterns, bridges), where the child builds something, tests it and fixes it. In the code the building levels are called
-workshops (`shop`).
+A game in Lithuanian for children aged 3–7 that teaches first steps in programming and simple physics. It runs in the browser on phones
+and tablets held upright, installs like an app and works offline. Žybsnis is an orange off-road truck that turns into a robot;
+Jonė, a racing driver, explains every task out loud, so a child doesn't need to read.
 
-## Put it online
+- 22 levels on one map, up to four players, no accounts, no ads, no servers. Progress stays on the device.
+- Everything on screen is drawn in 3D by code; there are no picture or model files apart from the icons.
 
-`zybsnis-pwa.zip` holds the finished game. It is plain files: no server code, no accounts, no tracking.
+![Žybsnis and Laužytojas](concept/v5-pair.png)
 
-1. Unzip it and upload the contents to any web host that uses **https** (GitHub Pages, Netlify,
-   Cloudflare Pages, your own site). A subfolder works too.
-2. Open the address on the phone or tablet.
-3. Install it:
-   - **iPhone / iPad:** Safari → Share → *Add to Home Screen*
-   - **Android:** Chrome → menu → *Install app*
+**Contents:** [Keeping this file up to date](#keeping-this-file-up-to-date) · [Levels](#levels) · [Around the levels](#around-the-levels) ·
+[Parents' settings](#parents-settings) · [Installing](#installing) · [Releasing a new version](#releasing-a-new-version) ·
+[Work on the code](#work-on-the-code) · [Version history](#version-history)
 
-After the first full load it works without internet. Opening `index.html` directly from a disk does
-not work; browsers need a web address.
+Other files: [NOTES.md](NOTES.md) explains why things are the way they are, [CREDITS.md](CREDITS.md) lists recordings, tools and fonts.
 
-### Fewer files
+## Keeping this file up to date
 
-- `zybsnis-pwa-4-failai.zip`: the same game as four files (page, icon, manifest, offline script). Put online and installed the same way.
-- `zybsnis.html`: the whole game in one file. Opens by double click on a computer, no internet needed. One file alone cannot be
-  installed as an app, and a phone may not keep the progress when a file is opened from its storage.
+Whoever changes the game, a person or an AI assistant, updates this file in the same change. For every release: the version and date at the top,
+a line in the [version history](#version-history), and every section the change touches. Decisions and their reasons go to `NOTES.md`.
 
-`node tools-single.mjs` makes both from `dist/`.
+## Levels
 
-## Players
+A level opens when the one before it is done; the last one opens when all the others are.
 
-Up to four players, each with their own progress. Tap the name under the logo to choose or add one. Rename and delete them in the parents' settings.
+| # | Level | What it teaches | Kind |
+|---|---|---|---|
+| 1 | Dažų burbulai | Counting, a sequence of commands | robot |
+| 2 | Didžioji netvarka | Looking closely: find, sort, count | workshop `find` |
+| 3 | Upelio tiltas | Length: measure and compare | workshop `length` |
+| 4 | Kristalų ola | Choosing between two commands | robot |
+| 5 | Miegantis meškinas | Weight: balance it | workshop `weight` |
+| 6 | Žaislų fabrikas | A longer sequence | robot |
+| 7 | Sūrio kalnelis | Slope: the steeper, the farther | workshop `ramp` |
+| 8 | Krumpliaračių vartai | Gears: find the right size | workshop `gear` |
+| 9 | Lelijų ežeras | Directions: ahead, left, right | robot |
+| 10 | Agurkėlio plaustas | What floats and what sinks | workshop `float` |
+| 11 | Ištroškusi gėlė | Volume: fill exactly to the line | workshop `tank` |
+| 12 | Debesų medis | Finding and fixing mistakes | robot |
+| 13 | Oro paštas | Force: a harder pull, a longer flight | workshop `sling` |
+| 14 | Kosminiai spragėsiai | Loops: repeat 3, 7, 100 times | robot |
+| 15 | Šviesų mugė | Electricity: a current needs a whole path | workshop `wire` |
+| 16 | Ledo slėnis | A loop of two commands | robot |
+| 17 | Slidus kalnas | Friction: rough holds, slippery slides | workshop `slide` |
+| 18 | Skraidantis pianinas | Pulleys help to lift | workshop `pulley` |
+| 19 | Muzikos bokštas | Patterns and colour sequences | robot |
+| 20 | Mieguistas švyturys | Rhythm: listen and repeat | workshop `beat` |
+| 21 | Tiltas per tarpeklį | Bridges: triangles are the strongest | workshop `bridge` |
+| 22 | Pagalvių pilis | The big debugging: find and fix the mistake | robot |
+
+- **Robot levels:** a short drive, the transformation (before the first puzzle), and a puzzle solved by placing command blocks; three times over.
+- **Workshops:** two or three tasks. The child builds something, tests it, sees why it fails and fixes it. Some begin with a small search for the right tool.
+- **Star round:** a harder, optional puzzle in every finished level (the star on the map). Workshops except the tidy-up also have "O kas, jeigu?",
+  free play where nothing is wrong.
+- **Help grows with the mistakes:** first the wrong part is marked, then the right one glows, then a hand points at it. In a workshop Jonė shows the whole
+  solution after the fourth mistake.
+- **Parts are named out loud** when tapped, planks by their length and buckets by their litres.
+
+## Around the levels
+
+- **Players:** up to four, each with their own progress. Tap the name under the logo to choose or add one.
+- **Garage** (the brush button): new paints for collected bolts, a tool for Žybsnis' back from every workshop, and the friends met on the way.
+- **Bolts** are collected on the drives and earned with every finished level; a star round gives 25.
 
 ## Parents' settings
 
-Tap the gear on the title screen, then hold the button for two seconds. There you can choose the voice (recorded, the device's own
-text-to-speech, or text only), pick the music and the sound effects (new, the earlier rock ones, the first soft ones, or off), unlock all levels, and erase progress. Many iPhones have no
-Lithuanian system voice, so the recorded voice is the default. Progress is stored only on the device.
+Tap the gear on the title screen and hold the button for two seconds.
+
+| Setting | Choices | Belongs to |
+|---|---|---|
+| Žaidėjai | rename or delete a player | |
+| Balsas (voice) | recorded, the device's own text-to-speech, text only | device |
+| Muzika (music) | new, rock, earlier, off | device |
+| Garso efektai (sounds) | real, powerful, earlier, off | device |
+| Vaizdas (look) | automatic, nicer, faster | device |
+| Žaidimas (game) | open all levels, erase progress | player |
+
+Many iPhones and iPads have no Lithuanian system voice, so the recorded voice is the default.
+
+**Vaizdas:** *Greitesnis* is for slow tablets. It works out light per corner instead of per pixel, draws soft spots instead of shadows, uses simpler
+shapes, water and sky, and lowers the sharpness if that is still not enough. *Automatiškai* picks by the graphics chip and moves to the faster look if
+the title screen runs slowly. The line below the buttons shows the look in use and the frames per second. A new choice starts when the settings are closed.
+
+## Installing
+
+Open the game's address on the phone or tablet, then:
+
+- **iPhone / iPad:** Safari → Share → *Add to Home Screen*
+- **Android:** Chrome → menu → *Install app*
+
+After the first full load it works without internet. A device needs a browser with WebGL 2.
+
+### Ready-made packages
+
+These are made on every release and are not kept in the repository:
+
+- `zybsnis-pwa.zip`: the finished game for any web host with **https**. A subfolder works too.
+- `zybsnis-pwa-4-failai.zip`: the same as four files (page, icon, manifest, offline script).
+- `zybsnis.html`: everything in one file, opens by double click on a computer. It can't be installed as an app, and a phone may not keep the
+  progress when a file is opened from its storage.
 
 ## Releasing a new version
 
-One upload does everything. `.github/workflows/unpack.yml` replaces the contents of this repository with those of the uploaded
-source zip, builds the game and puts it on GitHub Pages.
+One upload does everything: `.github/workflows/unpack.yml` replaces the contents of this repository with those of the uploaded source zip,
+runs `npm test`, builds the game and puts it on GitHub Pages.
 
-1. Raise `version` in `package.json` and the version at the top of this file, and add a line to the version history below.
-2. Upload `zybsnis-source-<version>.zip` to the main page of this repository. The commit "Source v<version>" appears first, then the
-   new game goes online.
-3. Installed games pick the new version up by themselves the second time they are opened with internet.
+1. Raise `version` in `package.json` and `package-lock.json`, and update this file ([how](#keeping-this-file-up-to-date)).
+2. Run the tests, then zip the source (without `node_modules` and `dist`) as `zybsnis-source-<version>.zip`.
+3. Upload it to the main page of this repository. The commit "Source v<version>" appears first, then the new game goes online.
+4. Installed games switch to the new version the second time they are opened with internet.
 
-Set up once: Settings → Pages → Source: **GitHub Actions**. To build again without a new zip: Actions → Žybsnis → Run workflow.
+**Set up once:** Settings → Pages → Source: **GitHub Actions**. To build again without a new zip: Actions → Žybsnis → Run workflow.
+The workflow file itself is never replaced by a zip; change it directly on GitHub.
 
-Games on the same GitHub Pages address share the browser's storage. This game only touches its own data, and puts its offline copy
-back when another game has cleared it.
-
-## Two looks: nicer and faster
-
-Parents' settings → **Vaizdas**: *Automatiškai*, *Gražesnis* (nicer) or *Greitesnis* (faster). The choice belongs to the device. The line below it shows
-the look in use and the frames per second. Automatic picks by the graphics chip, and changes to the faster look if the title screen runs slowly.
-
-The faster look (`src/core/look.js`, `LITE` in `gfx.js`) works out light per corner instead of per pixel, draws soft spots instead of shadows, uses simpler
-shapes, water and sky, and lowers the sharpness if that is still not enough. For tests, `?look=low` or `?look=high` in the address forces one.
+Games on the same GitHub Pages address share the browser's storage. This game touches only its own data, and puts its offline copy back when
+another game has cleared it.
 
 ## Work on the code
 
+Plain JavaScript modules with [three.js](https://threejs.org), built with Vite. Needs Node.js 20.19 or 22.12 and newer.
+
     npm install
-    npx vite            # development server
-    npx vite build      # finished game in dist/
-    npx vite preview    # serves dist/ on http://localhost:4173
-    npm test            # rules of every puzzle
+    npm run dev                  # development server
+    npm run build                # finished game in dist/
+    npm run preview              # serves dist/ on http://localhost:4173
+    npm test                     # rules of the robot puzzles
+    node test/shops.test.mjs     # rules of the workshops
+    node tools-single.mjs        # after a build: the one-file and four-file versions in single/
 
-Playthrough tests need Playwright and a running preview (`URL` sets another address):
+Playthrough tests need Playwright with Chromium and a running preview:
 
-    test/all.sh phone replay         # all 9 levels with star puzzles; also: small, tablet
+    test/all.sh phone replay         # all 9 robot levels with star rounds; also: small, tablet
     test/shops.sh phone star         # all 13 workshops with star rounds; also: small, tablet, tiny
     node test/first.mjs phone        # a new player, taps only
     node test/hints.mjs phone 1,2,3  # help after repeated mistakes
+    node test/shots.mjs OUT phone …  # screenshots
 
-| Folder | Contents |
+`URL` sets another address. `URL="http://localhost:4173/?look=low"` plays in the faster look, `?look=high` in the nicer one.
+
+| Path | Contents |
 |---|---|
-| `src/core` | 3D setup, particles, sound, voice, saving |
-| `src/models` | characters and worlds, all built in code |
-| `src/game` | map, drives, transformation, puzzles; `levels.js` holds every puzzle, `sim.js` the rules; `shops.js` the workshops' tasks and rules, `shop.js` how a workshop runs, `rigs-*.js` their 3D sets, `stops.js` the order of the journey |
-| `src/ui` | code panel, icons, parents' screen |
+| `src/main.js` | start-up, moving between screens, speed check |
+| `src/core` | `gfx.js` 3D setup, shapes, materials, light, sky, water; `look.js` nicer or faster; `fx.js` particles; `audio.js` music and sounds, `classic.js` the first soundtrack; `voice.js`; `save.js` players and settings; `files.js` where sounds are read from; `time.js` timelines |
+| `src/models` | `hero.js` Žybsnis, `cast.js` the others, `parts.js` and `gadgets.js` things they use, `world.js` themes and scenery, `digits.js` solid numbers |
+| `src/game` | `stops.js` order of the levels; `hub.js` title, garage, map, celebration; `drive.js`, `transform.js` |
+| | robot levels: `levels.js` every puzzle, `sim.js` the rules, `code.js` how a puzzle runs, `arenas.js` their sets |
+| | workshops: `shops.js` tasks and rules, `shop.js` how one runs, `rig*.js` their sets |
+| `src/ui` | `panel.js` command blocks, `tray.js` workshop parts, `press.js` touch handling, `hud.js` buttons and sheets, `parents.js` settings, `who.js` players, `icons.js`, `style.css` |
 | `src/lines.js` | every spoken line |
-| `public/voice` | recorded voice; a changed line needs a new recording |
-| `public/music` | new tracks (`theme`, `electro`, `band`, `dance`, `new.json`) and recorded effects (`real.mp3`), made by `tools-tracks`; earlier rock songs and hits, made by `python3 tools-music.py public/music` |
-| `tools-voice.py` | makes the voice clips from `src/lines.js`; `tools_tidy.py` shortens long pauses, `tools-pack.mjs` packs them, `tools_stress.py` finds the dictionary stress of every word, `tools_align.py` measures it in a clip, `tools_asr.py` checks how clearly each clip is understood |
+| `public/voice` | recorded lines, packed in one file |
+| `public/music` | `theme`, `electro`, `band`, `dance` with `new.json`, and `real.mp3` (effects): the new sound. The other tracks, `hits.mp3` and `music.json`: the rock one. `-calm` tracks play while thinking |
+| `concept` | approved pictures of the characters |
+| `vite.config.js` | build, and the offline script `sw.js` |
 
-## Credits
+### Changing a spoken line
 
-Voice: Supertonic 3 (MIT), computer generated. Font: Baloo 2 (OFL). 3D: three.js (MIT).
-Two music tracks were made with the AI model ACE-Step 1.5 (MIT), two are composed for this game and played by free recorded instruments. Recordings are listed in `CREDITS.md`. Characters and levels were made for this game.
+A changed line in `src/lines.js` needs a new recording. The steps, each explained at the top of its file:
+
+1. `tools_stress.py` finds the dictionary stress of every word.
+2. `tools-voice.py` speaks the line many times and keeps the best take, helped by `tools_align.py` (is the right syllable stressed?) and
+   `tools_asr.py` (is it understood?).
+3. `tools_tidy.py` shortens long pauses.
+4. `node tools-pack.mjs CLIPS_DIR` packs all clips into `public/voice`.
+
+These need Python, ffmpeg and speech models that are not in this repository. The same goes for the music: `tools-music.py` makes the rock tracks and
+hits; `tools-tracks` holds the scripts of the new tracks and effects, kept as a record of how they were made.
 
 ## Version history
 
+Newest first.
+
 | Version | Date | What changed |
 |---|---|---|
-| 1.2.0 | 2026-12-31 | A faster look for slow tablets, chosen automatically or in the parents' settings. Shapes use far fewer corners in both looks |
-| 1.1.0 | 2026-12-31 | Levels on the map are numbered 1 to 22. Parts are named out loud when tapped. The offline copy repairs itself. Up to four players. Game as one file or four files |
+| 1.2.0 | 2026-12-31 | A faster look for slow tablets, chosen automatically or in the settings. Shapes use far fewer corners in both looks. The play button works from the first moment |
+| 1.1.0 | 2026-12-31 | Levels on the map are numbered 1 to 22. Parts are named out loud when tapped. Up to four players. The offline copy repairs itself. The game as one file or four files |
 | 1.0.0 | 2026-12-30 | First complete version |
