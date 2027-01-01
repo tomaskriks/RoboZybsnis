@@ -1,13 +1,13 @@
 {
   "name": "zybsnis",
   "type": "module",
-  "version": "1.3.0",
-  "description": "Žybsnis: kodo kelionė",
+  "version": "1.4.0",
+  "description": "Žybsnis",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host --port 4173",
-    "test": "node --test test/sim.test.mjs"
+    "test": "node --test test/sim.test.mjs test/seek.test.mjs"
   },
   "keywords": [],
   "author": "",

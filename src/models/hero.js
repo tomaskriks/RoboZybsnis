@@ -1,8 +1,9 @@
 import { THREE, Kit, kit, geo, MAT, colorMat, glowMat, group, gearPts } from '../core/gfx.js';
-import { lerp, ease, damp, clamp } from '../core/time.js'; import { rigWheel, truckBody, carFace } from './parts.js';
+import { lerp, ease, damp, clamp } from '../core/time.js'; import { rigWheel, truckBody, carFace } from './parts.js'; import { save } from '../core/save.js'; import { LITE } from '../core/look.js'; import { PLACES } from '../seek/places.js'; import { svgOf } from '../seek/items.js';
 
 export const PAINTS = [
   { c: '#ff6a00', n: 0 }, { c: '#e5261d', n: 0 }, { c: '#1f6fe8', n: 40 }, { c: '#ffc21a', n: 90 }, { c: '#36a83a', n: 150 }, { c: '#2d3646', n: 220 }, { c: '#10b3ac', n: 300 }, { c: '#f4f6fb', n: 400 },
+  { c: '#8b46e0', n: 500 }, { c: '#8fd420', n: 625 }, { c: '#3fb4f5', n: 750 }, { c: '#c98a1b', n: 900 },
 ];
 const DARK = 0x262c38, STEEL = 0xc9d3e2, IRON = 0x566176, YEL = 0xffc91f, WHITE = 0xffffff, GLASS = 0x14315f;
 
@@ -41,6 +42,8 @@ export function mouth(w = .3, dark = 0x5a1f3d) {
 // Truck-only and mech-only parts swap during the spin; face, cab, exhausts and wheels travel between the two.
 // Sunlight washes the bright paints out, so the 3D paint is mixed deeper than its swatch.
 const body = c => ({ '#ff6a00': '#e26200', '#ffc21a': '#ffbe00' })[c] || c;
+const DISC = new THREE.CircleGeometry(.36, 32), decals = new Map(), decal = P => { if (!decals.has(P.id)) decals.set(P.id, new Promise((ok, no) => { const i = new Image(); i.onerror = no; i.onload = () => { const c = document.createElement('canvas'), n = c.width = c.height = 256, g = c.getContext('2d'); g.fillStyle = '#ffc22e'; g.fillRect(0, 0, n, n); g.fillStyle = '#fff'; g.beginPath(); g.arc(n / 2, n / 2, n * .445, 0, 7); g.fill(); const k = n * .66 / Math.max(i.width, i.height); g.drawImage(i, (n - i.width * k) / 2, (n - i.height * k) / 2, i.width * k, i.height * k); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ok(LITE ? new THREE.MeshBasicMaterial({ map: t, toneMapped: false }) : new THREE.MeshStandardMaterial({ map: t, roughness: .5, envMapIntensity: .3 })); // the faster look has no lamps for standard materials
+ }; i.src = 'data:image/svg+xml,' + encodeURIComponent(svgOf(...P.sticker, 4)); })); return decals.get(P.id); };
 export class Hero extends THREE.Group {
   constructor(color = PAINTS[0].c) {
     super(); this.t = 0; this.robot = 0; this.speed = 0; this.steer = 0; this.phase = 0; this.mood = 'smile'; this.flame = 0; this.lookAtCam = 0; this.still = 0; this.pose = 0;
@@ -49,7 +52,7 @@ export class Hero extends THREE.Group {
     const both = (paint, rest, cast = true) => { const g = new THREE.Group(); g.add(kit(paint).mesh(this.paint, cast), kit(rest).mesh(MAT.toy, cast)); return g; };
 
     // --- truck body
-    const tr = this.truck = new THREE.Group(), tb = truckBody(this.paint); tb.scale.setScalar(.88); tb.position.y = -1.144; tr.add(tb); hip.add(tr); this.driver = tb.driver;
+    const tr = this.truck = new THREE.Group(), tb = truckBody(this.paint); tb.scale.setScalar(.88); tb.position.y = -1.144; tr.add(tb); this.body3 = tb; hip.add(tr); this.driver = tb.driver;
 
     // --- mech torso: broad chest, narrow waist, helmet shell behind the face
     const mc = this.mech = both(k => {
@@ -110,9 +113,11 @@ export class Hero extends THREE.Group {
     });
     this.wheels = [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([x, z]) => { const p = new THREE.Group(), w = new THREE.Group(), q = rigWheel(); q.scale.set(.5, .5, .5); w.add(q); p.add(w); p.w = w; p.sx = x; p.sz = z; hip.add(p); return p; });
     this.j = { armL: 0, armR: 0, spreadL: 0, spreadR: 0, legL: 0, legR: 0, pitch: 0, roll: 0, yaw: 0, y: 0, sq: 1, punch: 0 };
-    this.setRobot(0);
+    this.setRobot(0); if (save.d.sticker) this.setSticker(save.d.sticker);
   }
   attach(tool) { if (this.tool) this.back.remove(this.tool); this.tool = tool; if (tool) this.back.add(tool); }
+  // a round sticker on both doors, earned in the searching mode
+  setSticker(id) { for (const m of this.marks || []) m.removeFromParent(); this.marks = null; const P = PLACES.find(p => p.id === id); if (!P) return; const key = id; this.want = key; decal(P).then(mat => { if (this.want !== key || this.marks) return; this.marks = [-1, 1].map(s => { const m = new THREE.Mesh(DISC, mat); m.userData.shared = true; m.position.set(s * .9, 1.69, 0); m.rotation.y = s * HPI; this.body3.add(m); return m; }); }).catch(e => console.error(e)); }
   setPaint(c) { this.paint.color.set(body(c)); }
   setRobot(r) {
     this.robot = r; const L = (a, b) => lerp(a, b, r), out = Math.max(.001, 1 - r * 1.3), into = Math.max(.001, Math.min(1, r * 1.5 - .5));

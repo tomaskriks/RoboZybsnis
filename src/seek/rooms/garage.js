@@ -1,0 +1,19 @@
+import { r, p, line, times } from './tools.js';
+export default (h, top, bare) => {
+  const a = h - top, y = k => top + a * k, F = y(.55), s1 = y(.165), s2 = y(.34), b = y(.49), bb = y(.69), E = '#a9805a', Z = Math.min(430, a * .36);
+  const shelf = q => r(512, q + 20, 470, 16, '#00000014', 6) + r(560, q + 14, 16, 40, '#b98d63', 4) + r(915, q + 14, 16, 40, '#b98d63', 4) + r(505, q, 480, 22, '#e2b98a', 8, `stroke="${E}" stroke-width="3"`) + r(512, q + 3, 466, 6, '#f3d5ae', 3);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 ${h}" width="1000" height="${h}">
+<defs><linearGradient id="garage-w" x2="0" y2="1"><stop stop-color="#bfe0e6"/><stop offset="1" stop-color="#d9eeee"/></linearGradient><linearGradient id="garage-f" x2="0" y2="1"><stop stop-color="#dccab6"/><stop offset="1" stop-color="#efe0cd"/></linearGradient><linearGradient id="garage-k" x2="0" y2="1"><stop stop-color="#9fdcff"/><stop offset="1" stop-color="#e2f6ff"/></linearGradient><clipPath id="garage-d">${r(52, y(.05), 410, F - y(.05) + 6, '#000', 10)}</clipPath></defs>
+${r(0, 0, 1000, F + 10, 'url(#garage-w)')}${times(9, i => line(`M${i * 125 + 60} 0V${F}`, '#b1d4da', 3))}
+<g clip-path="url(#garage-d)">${r(40, y(.03), 440, a * .6, 'url(#garage-k)')}<g fill="#fff" opacity=".9"><circle cx="150" cy="${y(.15)}" r="24"/><circle cx="182" cy="${y(.14)}" r="32"/><circle cx="216" cy="${y(.152)}" r="22"/><circle cx="380" cy="${y(.21)}" r="18"/><circle cx="404" cy="${y(.203)}" r="25"/></g>
+${p(`M40 ${y(.38)}Q140 ${y(.29)} 260 ${y(.36)}T480 ${y(.32)}V${F + 20}H40Z`, '#b6e0a0')}${p(`M40 ${y(.44)}Q200 ${y(.37)} 480 ${y(.43)}V${F + 20}H40Z`, '#9ad487')}${p(`M170 ${F + 20}Q230 ${y(.46)} 262 ${y(.395)}L288 ${y(.395)}Q320 ${y(.46)} 420 ${F + 20}Z`, '#cfc8c4')}${line(`M276 ${y(.41)}V${y(.43)}M282 ${y(.45)}V${y(.48)}`, '#fff', 7)}</g>
+${r(0, F, 1000, h - F, 'url(#garage-f)')}${times(7, i => line(`M0 ${F + (h - F) * (i + 1) ** 1.25 / 11.4}H1000`, '#d3bea6', 3))}${times(9, i => line(`M${500 + (i - 4) * 105} ${F}L${500 + (i - 4) * 250} ${h}`, '#d3bea6', 3))}
+${r(0, F - 14, 1000, 16, '#a8cbd1')}${r(52, F - 15, 410, 19, '#e3d3c1')}
+${r(34, y(.045), 20, F - y(.045), '#8fb0bb', 5)}${r(460, y(.045), 20, F - y(.045), '#8fb0bb', 5)}${r(24, y(.012), 466, a * .062, '#a9c5ce', 16, 'stroke="#7e9fab" stroke-width="3"')}${times(3, i => line(`M44 ${y(.026 + i * .017)}H470`, '#8fb0bb', 3))}
+<ellipse cx="258" cy="${F + Z * .09}" rx="${Z * .56}" ry="${Z * .09}" fill="#5b4632" opacity=".22"/>
+${bare ? '' : `${r(520, y(.03), 450, y(.455) - y(.03), '#e9dcc6', 14, 'stroke="#cdb896" stroke-width="3"')}${times(Math.floor(a * .4 / 42), j => times(11, i => `<circle cx="${545 + i * 40}" cy="${y(.05) + j * 42}" r="4" fill="#d3bf9f"/>`))}${shelf(s1)}${shelf(s2)}
+${r(500, bb - 14, 500, 26, '#00000018', 13)}${r(530, b + 50, 30, bb - b - 50, '#b98d63', 4)}${r(945, b + 50, 30, bb - b - 50, '#b98d63', 4)}${r(560, b + 50, 385, (bb - b) * .5, '#d3a676', 4)}${[575, 760].map(x => r(x, b + 64, 170, (bb - b) * .5 - 26, '#e2b98a', 10, `stroke="${E}" stroke-width="3"`) + r(x + 60, b + 64 + (bb - b) * .2 - 12, 50, 11, '#a9805a', 5)).join('')}
+${p(`M520 ${b - 22}H1000V${b + 34}H496Z`, '#efc999', `stroke="${E}" stroke-width="3" stroke-linejoin="round"`)}${r(496, b + 32, 510, 24, '#c9976a', 6, `stroke="${E}" stroke-width="3"`)}`}
+<ellipse cx="430" cy="${y(.85)}" rx="380" ry="${a * .1}" fill="#bcd9d6" stroke="#9fc4c1" stroke-width="4"/><ellipse cx="430" cy="${y(.85)}" rx="335" ry="${a * .085}" fill="none" stroke="#d6ebe8" stroke-width="5" stroke-dasharray="22 16"/></svg>`;
+  return { svg, ground: () => 'hard', ledge: ['pallet', 764, .3], truck: [258, F + Z * .14, Z * .95], guide: [752, y(.722), Math.min(345, a * .205)], rows: [[530, 965, s1 + 3], [530, 965, s2 + 3], [530, 965, b + 12]], floor: q => [q > .6 ? 80 : 70, q > .6 ? 920 : 470, y(.6), h - 90, x => (x > 470 ? y(.74) : y(.62))] };
+};

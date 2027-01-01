@@ -1,5 +1,7 @@
 const w = 'fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"';
 const I = {
+  find: `<circle cx="27" cy="27" r="17" ${w} stroke-width="7"/><path d="M40 40l15 15" ${w} stroke-width="10"/><path d="M18 26a9 9 0 0 1 8-8" ${w} stroke-width="4" opacity=".7"/>`,
+  sticker: `<path d="M32 9a23 23 0 1 0 23 23L32 9z" fill="#fff"/><path d="M32 9c0 13 9 23 23 23" fill="none" stroke="#1a57bd" stroke-width="4"/><path d="M24 34v4M36 40v3M23 45c4 4 9 4 13 2" stroke="#1a57bd" stroke-width="4" stroke-linecap="round" fill="none"/>`,
   smash: `<g transform="translate(-7 -6) scale(1.2)"><path d="M20 30c0-6 4-9 9-9h12c7 0 11 4 11 11v8c0 8-5 13-13 13h-7c-8 0-12-5-12-12z" fill="#fff"/><path d="M28 21v11M36 21v11M44 22v10" stroke="#7a2c00" stroke-width="2.6" stroke-linecap="round"/><path d="M20 38h13c4 0 4 7 0 7h-9" fill="#fff" stroke="#7a2c00" stroke-width="2.6" stroke-linecap="round"/><g ${w} stroke-width="4.5"><path d="M14 23l-4-4M23 15l-1-5M13 33H8"/></g></g>`,
   jump: `<path d="M9 44C13 15 41 12 49 33" ${w} stroke-width="7"/><path d="M58 28L50 44 37 32z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M5 54h13M46 54h13" ${w} stroke-width="6"/>`,
   flip: `<path d="M5 52C26 52 49 45 49 25A17 17 0 1 0 15 25C15 41 29 51 46 52" ${w} stroke-width="7.500"/><path d="M43 41L61 52.500 43 62z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`,

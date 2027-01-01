@@ -1,0 +1,2 @@
+import garage from './garage.js'; import bedroom from './bedroom.js'; import kitchen from './kitchen.js'; import track from './track.js'; import garden from './garden.js'; import lab from './lab.js'; import beach from './beach.js'; import site from './site.js'; import camp from './camp.js'; import space from './space.js';
+export const ROOMS = { garage, bedroom, kitchen, track, garden, lab, beach, site, camp, space };

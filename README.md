@@ -1,17 +1,18 @@
-# Žybsnis: kodo kelionė
+# Žybsnis
 
-**Current version: 1.3.0** (31 December 2026)
+**Current version: 1.4.0** (1 January 2027)
 
 A game in Lithuanian for children aged 3–7 that teaches first steps in programming and simple physics. It runs in the browser on phones
 and tablets held upright, installs like an app and works offline. Žybsnis is an orange off-road truck that turns into a robot;
 Jonė, a racing driver, explains every task out loud, so a child doesn't need to read.
 
-- 22 levels on one map, up to four players, no accounts, no ads, no servers. Progress stays on the device.
-- Everything on screen is drawn in 3D by code; there are no picture or model files apart from the icons.
+- Two games on the title screen: **Kodo kelionė**, 22 levels on one map, and **Ieškotojai**, 60 searching levels and endless ones after them.
+- Up to four players, no accounts, no ads, no servers. Progress stays on the device.
+- Everything on screen is drawn by code, the levels in 3D and Ieškotojai flat; there are no picture or model files apart from the icons.
 
 ![Žybsnis and Laužytojas](concept/v5-pair.png)
 
-**Contents:** [Keeping this file up to date](#keeping-this-file-up-to-date) · [Levels](#levels) · [Around the levels](#around-the-levels) ·
+**Contents:** [Keeping this file up to date](#keeping-this-file-up-to-date) · [Levels](#levels) · [Ieškotojai](#ieškotojai-the-searching-mode) · [Around the levels](#around-the-levels) ·
 [Parents' settings](#parents-settings) · [Installing](#installing) · [Releasing a new version](#releasing-a-new-version) ·
 [Work on the code](#work-on-the-code) · [Version history](#version-history)
 
@@ -59,11 +60,30 @@ A level opens when the one before it is done; the last one opens when all the ot
   solution after the fourth mistake.
 - **Parts are named out loud** when tapped, planks by their length and buckets by their litres.
 
+## Ieškotojai, the searching mode
+
+Ten messy places with six levels each: garage, bedroom, kitchen, race track, garden, robot workshop,
+beach, building site, camp and space station. Rokas, a racing driver, says what to find; every thing in the picture has to be picked up, one box at a
+time or three. There is no clock and nothing can be lost.
+
+- **Opening:** the first level of every place is open from the start, the others one after another. After all 60, *Staigmenos* makes a new mix every time.
+- **Levels in a place:** 1 and 2 one box at a time, 3 three boxes, 4 colours (first "everything red", later
+  "red helmets, green tractors"), 5 something else (no electricity, pairs, a shopping basket),
+  6 the biggest: packing suitcases, or a place two or three screens wide that is dragged with a finger. Later places ask for more and for groups of things.
+- **No electricity** (levels 5, 47, 53, 59): a finger moves the light of a torch. Every battery found makes the place a little lighter, the last one
+  brings the lamps back, and the rest is searched in the light.
+- **Help:** after a tap on a box the things that fit rise out of it for a moment. After 8 quiet seconds Rokas repeats the task, after 12 a thing lights up and he points at it.
+- **Fair mess:** what is asked for never lies under something that has to wait, and no thing in the picture could be argued to fit another box.
+- **Rewards:** bolts for every level, and a sticker for the truck's doors for every finished place.
+- **Voice:** the device's own Lithuanian voice, raised a little; without one the sentences are only shown. Two switches on the map (also in the parents'
+  settings): *Sakyti pavadinimus* says the name of every thing that is tapped, *Baltas kontūras* draws a white outline around the things.
+
 ## Around the levels
 
 - **Players:** up to four, each with their own progress. Tap the name under the logo to choose or add one.
-- **Garage** (the brush button): new paints for collected bolts, a tool for Žybsnis' back from every workshop, and the friends met on the way.
-- **Bolts** are collected on the drives and earned with every finished level; a star round gives 25.
+- **Garage** (the brush button): twelve paints for collected bolts, a tool for Žybsnis' back from every workshop, the friends met on the way, and the
+  stickers from Ieškotojai.
+- **Bolts** are collected on the drives and earned with every finished level; a star round gives 25, a new searching level 10.
 
 ## Parents' settings
 
@@ -76,6 +96,7 @@ Tap the gear on the title screen and hold the button for two seconds.
 | Muzika (music) | new, rock, earlier, off | device |
 | Garso efektai (sounds) | real, powerful, earlier, off | device |
 | Vaizdas (look) | automatic, nicer, faster | device |
+| Ieškotojai | say the names of things, white outline | device |
 | Žaidimas (game) | open all levels, erase progress | player |
 | Versija (version) | check for updates | device |
 
@@ -132,12 +153,14 @@ Plain JavaScript modules with [three.js](https://threejs.org), built with Vite. 
     npm run preview              # serves dist/ on http://localhost:4173
     npm test                     # rules of the robot puzzles
     node test/shops.test.mjs     # rules of the workshops
+    node test/seek.test.mjs      # rules of the searching levels: every request clear, every word and drawing there
     node tools-single.mjs        # after a build: the one-file and four-file versions in single/
 
 Playthrough tests need Playwright with Chromium and a running preview:
 
     test/all.sh phone replay         # all 9 robot levels with star rounds; also: small, tablet
     test/shops.sh phone star         # all 13 workshops with star rounds; also: small, tablet, tiny
+    node test/seek.mjs URL phone 1 10   # searching levels 1–10 with real taps; also: small, tablet
     node test/first.mjs phone        # a new player, taps only
     node test/hints.mjs phone 1,2,3  # help after repeated mistakes
     node test/update.mjs dist phone  # the update button: old and new version, slow, failed and no internet (needs only a build)
@@ -153,12 +176,21 @@ Playthrough tests need Playwright with Chromium and a running preview:
 | `src/game` | `stops.js` order of the levels; `hub.js` title, garage, map, celebration; `drive.js`, `transform.js` |
 | | robot levels: `levels.js` every puzzle, `sim.js` the rules, `code.js` how a puzzle runs, `arenas.js` their sets |
 | | workshops: `shops.js` tasks and rules, `shop.js` how one runs, `rig*.js` their sets |
+| `src/seek` | the searching mode: `places.js` the 60 levels, `level.js` boxes, sentences and the check for arguable things, `words.js` names, `groups.js` what belongs to which group, `sets/` the 188 drawings, `rooms/` the places, `cast.js` and `figures.js` Žybsnis, Jonė and Rokas, `stage.js` how a level runs, `ground.js` how things stand, lie, grow or hover in a place, `map.js`, `talk.js` the device's voice |
 | `src/ui` | `panel.js` command blocks, `tray.js` workshop parts, `press.js` touch handling, `hud.js` buttons and sheets, `parents.js` settings, `who.js` players, `icons.js`, `style.css` |
 | `src/lines.js` | every spoken line |
 | `public/voice` | recorded lines, packed in one file |
 | `public/music` | `theme`, `electro`, `band`, `dance` with `new.json`, and `real.mp3` (effects): the new sound. The other tracks, `hits.mp3` and `music.json`: the rock one. `-calm` tracks play while thinking |
 | `concept` | approved pictures of the characters |
 | `vite.config.js` | build, and the offline script `sw.js` |
+
+### Adding a thing to Ieškotojai
+
+Draw it in one of `src/seek/sets/` (`kind: [width, height, draw(colour), colours, size, lean]`, colours from `pen.js`), add its Lithuanian forms to
+`words.js`, and put it in every group of `groups.js` where it belongs or *could be said to belong* ("may"). Then use it in `places.js` and run
+`node test/seek.test.mjs`, which refuses a level where something could be argued about. `ground.js` decides how it lies: most things stand or are
+tipped over; list it there if it hovers, grows, rolls or must stay upright. Solid, round things (`ROUND`) lie on their side with their whole volume;
+what is really thin is pressed flat to the floor, and thick flat things get an edge (`FLATTEN`: depth left, thickness).
 
 ### Changing a spoken line
 
@@ -179,6 +211,7 @@ Newest first.
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.4.0 | 2027-01-01 | New mode Ieškotojai: 60 searching levels in ten places, then endless ones, with a new character, Rokas. Four new paints, and stickers for the truck |
 | 1.3.0 | 2026-12-31 | The settings show the version and have a button that checks for updates |
 | 1.2.0 | 2026-12-31 | A faster look for slow tablets, chosen automatically or in the settings. Shapes use far fewer corners in both looks. The play button works from the first moment |
 | 1.1.0 | 2026-12-31 | Levels on the map are numbered 1 to 22. Parts are named out loud when tapped. Up to four players. The offline copy repairs itself. The game as one file or four files |

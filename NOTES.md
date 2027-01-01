@@ -76,6 +76,32 @@ Approved by the family, pictures in `concept/`. Don't change looks or names with
 - The rock and the first soundtrack stay as choices in the settings. An old save with "rock" moves to the new sounds once (`snd: 2`), because rock was only
   the default then.
 
+## Ieškotojai (the searching mode)
+
+Asked for by the family, with these decisions:
+
+- Separate from the 22 levels. Flat drawings, not 3D. Everything must be picked up. No clock, no losing. No look-alikes in the 60 levels.
+- Things lie as they would in a real messy room (the family's wish): resting on a side that carries them, sunk a little in sand or soil, never across a plank or balancing. Only thin things are drawn flat; a bulb or a carrot keeps its volume, or it looks cut out of paper.
+- **No recorded lines.** The device's voice at pitch 1.6 and rate .95 was picked from samples; the default sounded too low. Some browsers (the web view of
+  the Claude app on Android) have no speech at all, so every call is guarded and the text is always shown.
+- **Rokas** gives the tasks, because the device's voice doesn't fit Jonė. He and Jonė look around and blink like people who wait; no constant waving.
+- **Truck from the front**, tyres beside and behind the bumper, no attachments; its colour follows the garage.
+- **No white outline** around things; it is a setting for the youngest.
+- **No arrows** in wide places, only dragging. At the start the picture slides once across the place, to show how big it is.
+- **One scale everywhere.** A version where the camera stood back was dropped: the things looked as if they had grown. Roomy levels leave out the furniture
+  and show more floor instead.
+- **Requests must not be arguable.** "Detalės" and "elektros daiktai" were too vague or not Lithuanian. Each group lists what belongs (`yes`) and what
+  could be argued (`may`); `problems()` refuses a level where a leftover thing is in either list.
+- **Drawings were tested blind:** sub-agents named all 188 without knowing the answer; unclear ones were redrawn.
+- **Things belong to the place.** At first they lay at random angles with the same thin shadow and looked pasted on. Now each has a foot on the ground and a
+  shadow from it, sinks a little into sand, soil or grass, sits on edges and never half across them, and is a little larger when nearer. It is still a
+  mess: many are tipped over, and they face both ways. Liquids stay upright and animals stay on their feet; caps are only tilted, upside down they
+  looked like bowls.
+- **Colour levels** used to have two kinds of things in three colours, which felt like finding all the flowers. Now it is the colour that counts.
+- **Title:** the game is called Žybsnis; Kodo kelionė and Ieškotojai are its two games, with buttons of equal size.
+- **The help of a box** rises out of the box instead of a table below it, small, so that the place stays visible.
+- `Seek.lay` tries several layouts and keeps the one where the most hidden thing shows the most.
+
 ## Technical
 
 - **Saves** (`src/core/save.js`): `{v:2, cur, who:[...], set}`. A save from before there were players becomes player 1. Sound and look settings are shared,

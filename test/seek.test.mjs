@@ -1,0 +1,11 @@
+// Rules of the searching mode, without a browser: node test/seek.test.mjs
+import assert from 'node:assert'; import { PLACES, COUNT, levelOf, placeOf } from '../src/seek/places.js'; import { problems, rounds, ask, full, endless, variants } from '../src/seek/level.js'; import { ITEMS, KINDS, svgOf } from '../src/seek/items.js'; import { WORDS } from '../src/seek/words.js'; import { GROUPS } from '../src/seek/groups.js';
+let n = 0; const ok = (v, m) => { assert.ok(v, m); n++; };
+ok(PLACES.length === 10 && PLACES.every(P => P.levels.length === 6) && COUNT === 60, 'ten places, six levels each');
+for (const k of KINDS) { ok(WORDS[k]?.length === 4, `words of ${k}`); ITEMS[k][3].forEach((_, c) => { const s = svgOf(k, c, 2); ok(s.startsWith('<svg') && !/NaN|undefined/.test(s), `drawing of ${k} ${c}`); }); }
+for (const [k, g] of Object.entries(GROUPS)) for (const q of [...g.yes, ...g.may]) ok(ITEMS[q], `${k}: ${q} is drawn`);
+const fine = (L, name) => { assert.deepEqual(problems(L), [], name); for (const B of rounds(L)) { ok(B.length === 1 || B.length === 3, `${name}: one or three boxes`); const s = ask(B); ok(/^Surask .+[!.]$/.test(s) && !/undefined|,,| ,/.test(s), `${name}: ${s}`); for (const b of B) { ok(b.n > 0 && b.name && !/undefined/.test(full(b, L.into)), name); } ok(new Set(B.map(b => b.color)).size === B.length, `${name}: every box its own colour`); } };
+for (let i = 1; i <= COUNT; i++) { const L = levelOf(i); fine(L, `level ${i} ${placeOf(i).id}`); ok([undefined, 2, 3].includes(L.wide), `level ${i} width`); ok(!(L.wide && L.mode), `level ${i}: a wide place is dragged, so no torch`); }
+let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, seen = new Set(); for (let k = 0; k < 400; k++) { const L = endless(rnd, k); fine(L, `endless ${k}`); ok(!(L.wide && L.mode), 'endless: wide without torch'); seen.add(JSON.stringify(L.rounds)); } ok(seen.size > 390, 'endless levels differ');
+for (let q = 1; q < 6000; q++) { s = q * 7919; for (const k of [3, 7]) { const L = endless(rnd, k); if (L.mode === 'pairs') ok(variants(rounds(L)[0][0].kinds).length >= L.n, `endless pairs, seed ${q}: enough different pairs`); } } // a few kinds have one colour only
+console.log(`seek: ${n} checks fine`);

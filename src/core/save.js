@@ -1,14 +1,15 @@
 const KEY = 'burzgis1';
 const SHOP_KEYS = ['find', 'length', 'weight', 'ramp', 'gear', 'float', 'tank', 'sling', 'wire', 'slide', 'pulley', 'beat', 'bridge'];
-// done/star: robot levels 1-9. shop/wstar: workshops by name. open: furthest level that was already open before workshops existed.
-const def = () => ({ done: {}, star: {}, shop: {}, wstar: {}, open: 1, bolts: 0, paint: 0, tool: '', plays: 0 });
+// seek: searching levels 1-60, more: surprise levels done, sticker: the place whose sticker he wears. done/star: robot levels 1-9. shop/wstar: workshops by name. open: furthest level that was already open before workshops existed.
+const def = () => ({ done: {}, star: {}, shop: {}, wstar: {}, open: 1, bolts: 0, paint: 0, tool: '', plays: 0, seek: {}, more: 0, sticker: '' });
 // Never trust stored data: anything odd falls back to a fresh value, so a damaged save can't stop the game.
 const pick = (o, ok) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => ok(k) && v).map(([k, v]) => [k, +v || 1]));
 const obj = o => pick(o, k => +k >= 1 && +k <= 9), shops = o => pick(o, k => SHOP_KEYS.includes(k)), num = (v, max) => (Number.isFinite(v) && v >= 0 ? Math.min(Math.floor(v), max) : 0);
 // Saves from before the choice hold true or false. snd 2: the recorded sounds exist; an earlier 'rock' was only the default then, so it moves on to them.
 const style = (v, snd) => (v === false || v === 'off' ? 'off' : v === 'old' ? 'old' : v === 'rock' && snd === 2 ? 'rock' : 'new');
 const reached = done => { let n = 1; for (let i = 1; i <= 9; i++) if (done[i]) n = Math.max(n, Math.min(9, i + 1)); return n; };
-const progress = d => { const done = obj(d.done); return { done, star: obj(d.star), shop: shops(d.shop), wstar: shops(d.wstar), open: Number.isInteger(d.open) && d.open >= 1 && d.open <= 9 ? d.open : reached(done), bolts: num(d.bolts, 1e6), paint: num(d.paint, 7), tool: SHOP_KEYS.includes(d.tool) ? d.tool : '', plays: num(d.plays, 1e6) }; };
+const PLACES = ['garage', 'bedroom', 'kitchen', 'track', 'garden', 'lab', 'beach', 'site', 'camp', 'space'], seeks = o => pick(o, k => /^\d+$/.test(k) && +k >= 1 && +k <= 60);
+const progress = d => { const done = obj(d.done); return { done, star: obj(d.star), shop: shops(d.shop), wstar: shops(d.wstar), open: Number.isInteger(d.open) && d.open >= 1 && d.open <= 9 ? d.open : reached(done), bolts: num(d.bolts, 1e6), paint: num(d.paint, 11), tool: SHOP_KEYS.includes(d.tool) ? d.tool : '', plays: num(d.plays, 1e6), seek: seeks(d.seek), more: num(d.more, 1e6), sticker: PLACES.includes(d.sticker) ? d.sticker : '' }; };
 // Players: each has a name, an animal picture and their own progress. Sound settings belong to the device, "all levels open" to the player.
 export const FACES = ['katinas', 'meskinas', 'anciukas', 'ruoniukas', 'peledziukas', 'karve', 'eziukas', 'peliukas'], MAX = 4;
 const title = v => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 14) : '');
@@ -16,7 +17,7 @@ const player = (d, used = []) => { const P = d && typeof d === 'object' ? d : {}
 const load = raw => { // before players existed the whole save was one child's progress: that becomes the first player
   const d = raw && typeof raw === 'object' ? raw : {}, s = d.set && typeof d.set === 'object' ? d.set : {}, list = Array.isArray(d.who) && d.who.length ? d.who.slice(0, MAX) : [{ ...d, unlock: s.unlock }], who = [];
   for (const q of list) who.push(player(q, who.map(x => x.face)));
-  return { who, cur: Number.isInteger(d.cur) && who[d.cur] ? d.cur : 0, set: { voice: ['rec', 'tts', 'off'].includes(s.voice) ? s.voice : 'rec', music: style(s.music, s.snd), sfx: style(s.sfx, s.snd), snd: 2, look: ['auto', 'high', 'low'].includes(s.look) ? s.look : 'auto', slow: s.slow === true } };
+  return { who, cur: Number.isInteger(d.cur) && who[d.cur] ? d.cur : 0, set: { voice: ['rec', 'tts', 'off'].includes(s.voice) ? s.voice : 'rec', music: style(s.music, s.snd), sfx: style(s.sfx, s.snd), snd: 2, look: ['auto', 'high', 'low'].includes(s.look) ? s.look : 'auto', slow: s.slow === true, names: s.names === true, edge: s.edge === true } };
 };
 let all = load(null); try { all = load(JSON.parse(localStorage.getItem(KEY))); } catch { /* private mode or damaged: play from the start */ }
 // everybody sees the same settings object; "unlock" in it follows the player
