@@ -81,6 +81,8 @@ Approved by the family, pictures in `concept/`. Don't change looks or names with
 Asked for by the family, with these decisions:
 
 - Separate from the 22 levels. Flat drawings, not 3D. Everything must be picked up. No clock, no losing. No look-alikes in the 60 levels.
+- One path, not a choice of places (the family's wish): level after level, 1 to 60. The curve is checked in `test/seek.test.mjs`.
+- Wide places: the picture stays under the finger, one to one. No gliding after the finger is lifted, no arrows.
 - Things lie as they would in a real messy room (the family's wish): resting on a side that carries them, sunk a little in sand or soil, never across a plank or balancing. Only thin things are drawn flat; a bulb or a carrot keeps its volume, or it looks cut out of paper.
 - **No recorded lines.** The device's voice at pitch 1.6 and rate .95 was picked from samples; the default sounded too low. Some browsers (the web view of
   the Claude app on Android) have no speech at all, so every call is guarded and the text is always shown.
@@ -102,6 +104,11 @@ Asked for by the family, with these decisions:
 - **The help of a box** rises out of the box instead of a table below it, small, so that the place stays visible.
 - `Seek.lay` tries several layouts and keeps the one where the most hidden thing shows the most.
 
+
+## Limited turns
+
+- Made after the family's CarSorter: hold two seconds, pick the child, the game and the number of levels, then a lock. Code in `src/ui/turns.js`, the flow in `src/main.js` (`turnOn`, `turnGo`, `turnNext`, `turnTick`), stored per player as `turn`. Changing the player clears a used-up turn (the other app sometimes stayed locked); about an unfinished one the grown-up is asked.
+- `game.map`, `seekMap` and `garage` lead to the title screen during a turn, so no button can get around the lock. Test: `test/turns.mjs`.
 ## Technical
 
 - **Saves** (`src/core/save.js`): `{v:2, cur, who:[...], set}`. A save from before there were players becomes player 1. Sound and look settings are shared,

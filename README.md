@@ -1,6 +1,6 @@
 # Žybsnis
 
-**Current version: 1.4.0** (1 January 2027)
+**Current version: 1.5.1** (1 January 2027)
 
 A game in Lithuanian for children aged 3–7 that teaches first steps in programming and simple physics. It runs in the browser on phones
 and tablets held upright, installs like an app and works offline. Žybsnis is an orange off-road truck that turns into a robot;
@@ -66,10 +66,12 @@ Ten messy places with six levels each: garage, bedroom, kitchen, race track, gar
 beach, building site, camp and space station. Rokas, a racing driver, says what to find; every thing in the picture has to be picked up, one box at a
 time or three. There is no clock and nothing can be lost.
 
-- **Opening:** the first level of every place is open from the start, the others one after another. After all 60, *Staigmenos* makes a new mix every time.
+- **Opening:** one path from level 1 to 60, each level opens the next. What a player has already finished stays open. After all 60, *Staigmenos* makes a new mix every time.
 - **Levels in a place:** 1 and 2 one box at a time, 3 three boxes, 4 colours (first "everything red", later
   "red helmets, green tractors"), 5 something else (no electricity, pairs, a shopping basket),
-  6 the biggest: packing suitcases, or a place two or three screens wide that is dragged with a finger. Later places ask for more and for groups of things.
+  6 the biggest (see below).
+- **Difficulty:** from 9 things in level 1 to 63 in level 60. Each place starts with a breather, but never easier than the place before; from level 43 even the first ones have three boxes.
+- **Level 6 of a place** is the biggest: packing suitcases, or a place two or three screens wide that is dragged with a finger. Later places ask for more and for groups of things.
 - **No electricity** (levels 5, 47, 53, 59): a finger moves the light of a torch. Every battery found makes the place a little lighter, the last one
   brings the lamps back, and the rest is searched in the light.
 - **Help:** after a tap on a box the things that fit rise out of it for a moment. After 8 quiet seconds Rokas repeats the task, after 12 a thing lights up and he points at it.
@@ -77,6 +79,17 @@ time or three. There is no clock and nothing can be lost.
 - **Rewards:** bolts for every level, and a sticker for the truck's doors for every finished place.
 - **Voice:** the device's own Lithuanian voice, raised a little; without one the sentences are only shown. Two switches on the map (also in the parents'
   settings): *Sakyti pavadinimus* says the name of every thing that is tapped, *Baltas kontūras* draws a white outline around the things.
+
+## Ribotas žaidimas, taking turns
+
+For children who share one device. Hold the hourglass on the title screen for two seconds, then choose the child, the game (Kodo kelionė, Ieškotojai or
+both) and the number of levels (1 to 30).
+
+- During the turn there is only the next level: no map, garage, settings or other players. Every finished level counts, an unfinished one doesn't.
+- After the last one the title screen says *Viskas!* and stays locked, also after a restart. Two seconds on the lock open the same window again, with
+  the next child already suggested.
+- Changing the child clears a used-up turn, so nobody comes back to an old lock. If some levels were left, the window asks when that child is picked
+  again: go on with the rest or start anew. *Baigti ir žaisti be ribų* ends all turns.
 
 ## Around the levels
 
@@ -163,6 +176,7 @@ Playthrough tests need Playwright with Chromium and a running preview:
     node test/seek.mjs URL phone 1 10   # searching levels 1–10 with real taps; also: small, tablet
     node test/first.mjs phone        # a new player, taps only
     node test/hints.mjs phone 1,2,3  # help after repeated mistakes
+    node test/turns.mjs http://localhost:4173/ phone  # limited turns: hold, play, lock, restart, next child
     node test/update.mjs dist phone  # the update button: old and new version, slow, failed and no internet (needs only a build)
     node test/shots.mjs OUT phone …  # screenshots
 
@@ -211,6 +225,9 @@ Newest first.
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.5.1 | 2027-01-01 | Limited turns: changing the child clears a used-up turn, and about an unfinished one the grown-up is asked |
+| 1.5.0 | 2027-01-01 | Limited turns (*Ribotas žaidimas*): a child plays as many levels as a grown-up allows, then the game locks until the next turn |
+| 1.4.1 | 2027-01-01 | Ieškotojai is one path from 1 to 60 with a rising difficulty; wide places move exactly as far as the finger and stop with it |
 | 1.4.0 | 2027-01-01 | New mode Ieškotojai: 60 searching levels in ten places, then endless ones, with a new character, Rokas. Four new paints, and stickers for the truck |
 | 1.3.0 | 2026-12-31 | The settings show the version and have a button that checks for updates |
 | 1.2.0 | 2026-12-31 | A faster look for slow tablets, chosen automatically or in the settings. Shapes use far fewer corners in both looks. The play button works from the first moment |

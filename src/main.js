@@ -1,40 +1,51 @@
-import './ui/style.css'; import { THREE, initRenderer, resize, view, U, applyOffset, renderer, camera } from './core/gfx.js'; import { audio, music, sfx } from './core/audio.js'; import { voice } from './core/voice.js'; import { save } from './core/save.js'; import { LITE } from './core/look.js'; import { Title, Garage, WorldMap, Party } from './game/hub.js'; import { Drive } from './game/drive.js'; import { Transform } from './game/transform.js'; import { Code } from './game/code.js'; import { LEVELS } from './game/levels.js'; import { Shop } from './game/shop.js'; import { SHOPS, shop } from './game/shops.js'; import { STOPS, isOpen } from './game/stops.js'; import { solve, run } from './game/sim.js'; import { sheet, button } from './ui/hud.js'; import { Seek } from './seek/stage.js'; import { SeekMap } from './seek/map.js'; import { PLACES, levelOf, placeOf, COUNT } from './seek/places.js'; import { endless } from './seek/level.js'; import { talk } from './seek/talk.js';
+import './ui/style.css'; import { THREE, initRenderer, resize, view, U, applyOffset, renderer, camera } from './core/gfx.js'; import { audio, music, sfx } from './core/audio.js'; import { voice } from './core/voice.js'; import { save } from './core/save.js'; import { LITE } from './core/look.js'; import { Title, Garage, WorldMap, Party } from './game/hub.js'; import { Drive } from './game/drive.js'; import { Transform } from './game/transform.js'; import { Code } from './game/code.js'; import { LEVELS } from './game/levels.js'; import { Shop } from './game/shop.js'; import { SHOPS, shop } from './game/shops.js'; import { STOPS, isOpen, nextStop } from './game/stops.js'; import { solve, run } from './game/sim.js'; import { sheet, button } from './ui/hud.js'; import { Seek } from './seek/stage.js'; import { SeekMap } from './seek/map.js'; import { PLACES, levelOf, placeOf, COUNT } from './seek/places.js'; import { endless } from './seek/level.js'; import { talk } from './seek/talk.js';
 const app = document.getElementById('app'), wipeEl = document.querySelector('#wipe i');
 const game = {
   fps: 0, scene: null, flow: 0, speed: 1, paused: false, offset: applyOffset,
   async swap(make) {
     const id = this.flow; await wipe(false); if (id !== this.flow) return null; voice.stop(); voice.hush(); document.querySelectorAll('.veil').forEach(v => v.remove()); this.sheet = null; this.paused = false; if (this.scene) { this.scene.destroy(); this.scene = null; } let s; try { s = this.scene = make(); } catch (e) { console.error(e); throw e; } renderer.shadowMap.needsUpdate = true; s.tick(.016); Promise.race([s.ready, new Promise(r => setTimeout(r, s.ready ? 5000 : 0))]).then(() => requestAnimationFrame(() => id === this.flow && wipe(true))); return s;
   },
-  title() { this.flow++; return this.swap(() => new Title(this)); }, garage() { this.flow++; return this.swap(() => new Garage(this)); }, map(from) { this.flow++; return this.swap(() => new WorldMap(this, from === true ? 0 : from)); },
+  title() { this.flow++; return this.swap(() => new Title(this)); }, garage() { if (save.d.turn) return this.title(); this.flow++; return this.swap(() => new Garage(this)); }, map(from) { if (save.d.turn) return this.title(); this.flow++; return this.swap(() => new WorldMap(this, from === true ? 0 : from)); },
   askHome(back = () => this.map(this.level)) { if (this.sheet) return; this.paused = true; voice.stop(); const s = this.sheet = sheet('<div class="row"></div>', 'ask'); const end = () => { s.remove(); this.sheet = null; this.paused = false; }; s.querySelector('.row').append(button('round red', 'home', 'Į žemėlapį', () => { end(); back(); }), button('round green', 'play', 'Tęsti', () => { end(); this.scene.resume && this.scene.resume(); })); },
   // optional harder puzzle for a finished level
   async star(n) { const id = ++this.flow, L = LEVELS[n - 1], ok = () => id === this.flow; this.level = n; let s = await this.swap(() => new Code(this, L, 3)); if (!s || !ok()) return; await s.run(); if (!ok()) return; s = await this.swap(() => new Party(this, L, true, true)); if (!s || !ok()) return; const r = await s.run(); if (!ok()) return; if (r === 'again') this.star(n); else this.map(n); },
+  // ---------- turns (ui/turns.js): only the next level, and after the last one the title screen is locked
+  turnOn(i, track, n) { save.use(i); if (track) { save.d.turn = { track, left: n, total: n }; save.d.set.turn = { track, n }; save.put(); } if (save.d.turn.track === 'both') this.title(); else this.turnGo(save.d.turn.track); },
+  turnOff() { for (const p of save.who) p.turn = null; save.put(); this.title(); },
+  turnTick() { const T = save.d.turn; if (T?.left) T.left--; },
+  turnGo(track) {
+    const T = save.d.turn; if (!T?.left) return this.title(); if (track === 'seek') return this.seek(this.seekNext());
+    const k = nextStop(), times = s => (s.W ? save.d.shop : save.d.done)[s.sid] || 0, s = k >= 0 ? STOPS[k] : STOPS.reduce((a, b) => (times(b) < times(a) ? b : a)); // all done: the one he has played least
+    return s.W ? this.shop(s.sid) : this.play(s.sid);
+  },
+  turnNext() { const T = save.d.turn; return T.left && T.track !== 'both' ? this.turnGo(T.track) : this.title(); },
   // progress is stored the moment the last puzzle is solved, so leaving during the celebration loses nothing
-  solved(n, i) { if (i === 3) { save.d.star[n] = 1; save.d.bolts += 25; save.put(); } else if (i === 2) { save.d.done[n] = (save.d.done[n] || 0) + 1; save.d.bolts += 10; save.put(); } },
+  solved(n, i) { if (i === 3) { save.d.star[n] = 1; save.d.bolts += 25; save.put(); } else if (i === 2) { this.turnTick(); save.d.done[n] = (save.d.done[n] || 0) + 1; save.d.bolts += 10; save.put(); } },
   // a workshop: rounds in one go, then the badge party. mode: undefined, 'star' (harder) or 'what' (free play, everything may go wrong)
   async shop(key, mode) {
     const id = ++this.flow, W = shop(key), fresh = !save.d.shop[key], ok = () => id === this.flow; this.level = key; save.d.plays++; save.put(); const s = await this.swap(() => new Shop(this, W, mode === 'star' ? 3 : 0, mode === 'what')); if (!s || !ok()) return; await s.run(); if (!ok()) return;
-    const p = await this.swap(() => new Party(this, W, fresh, mode === 'star')); if (!p || !ok()) return; const r = await p.run(); if (!ok()) return; if (r === 'map' || r === 'next') this.map(key); else this.shop(key, r === 'again' ? undefined : r);
+    const p = await this.swap(() => new Party(this, W, fresh, mode === 'star')); if (!p || !ok()) return; const r = await p.run(); if (!ok()) return; if (save.d.turn) return this.turnNext(); if (r === 'map' || r === 'next') this.map(key); else this.shop(key, r === 'again' ? undefined : r);
   },
-  solvedShop(W, i, last) { if (i === 3) { save.d.wstar[W.key] = 1; save.d.bolts += 25; } else { save.d.bolts += last ? 10 : 3; if (last) save.d.shop[W.key] = (save.d.shop[W.key] || 0) + 1; } save.put(); this.scene.hud?.addBolt(0); },
+  solvedShop(W, i, last) { if (i === 3) { save.d.wstar[W.key] = 1; save.d.bolts += 25; } else { save.d.bolts += last ? 10 : 3; if (last) this.turnTick(); if (last) save.d.shop[W.key] = (save.d.shop[W.key] || 0) + 1; } save.put(); this.scene.hud?.addBolt(0); },
   // ---------- the searching mode: its own map, 60 levels in ten places, then surprises without end (id 0)
-  seekMap(from) { this.flow++; return this.swap(() => new SeekMap(this, from)); },
+  seekMap(from) { if (save.d.turn) return this.title(); this.flow++; return this.swap(() => new SeekMap(this, from)); },
   async seek(id) {
-    const f = ++this.flow, ok = () => f === this.flow, s = await this.swap(() => new Seek(this, id, id ? levelOf(id) : endless(Math.random, save.d.more))); if (!s || !ok()) return; const r = await s.run(); if (!ok()) return;
+    const f = ++this.flow, ok = () => f === this.flow, s = await this.swap(() => new Seek(this, id, id ? levelOf(id) : endless(Math.random, save.d.more))); if (!s || !ok()) return; const r = await s.run(); if (!ok()) return; if (save.d.turn) return this.turnNext();
     if (r === 'again') this.seek(id); else if (r === 'map') this.seekMap(id); else if (!id || id < COUNT) this.seek(id && id + 1); else if (this.seekAll()) this.seek(0); else this.seekMap(id);
   },
   seekAll() { for (let i = 1; i <= COUNT; i++) if (!save.d.seek[i]) return false; return true; },
-  // the first level of a place is always open, the others one after the other
-  seekOpen(id) { return save.d.unlock || save.d.set.unlock || (id ? id % 6 === 1 || !!save.d.seek[id - 1] || !!save.d.seek[id] : this.seekAll()); },
+  // one path from 1 to 60: a level opens when the one before it is done. What somebody has done already stays open
+  seekOpen(id) { return save.d.unlock || save.d.set.unlock || (id ? id === 1 || !!save.d.seek[id - 1] || !!save.d.seek[id] : this.seekAll()); },
+  seekNext() { for (let i = 1; i <= COUNT; i++) if (!save.d.seek[i]) return i; return 0; },
   seekPlace(i) { for (let q = 1; q <= 6; q++) if (!save.d.seek[i * 6 + q]) return false; return true; },
   // stored the moment the last thing is in its box. Returns what was won: bolts, and the sticker when a place has just been finished
-  seekDone(id) { const D = save.d, first = id && !D.seek[id], i = PLACES.indexOf(id ? placeOf(id) : null), had = i >= 0 && this.seekPlace(i), bolts = first ? 10 : id ? 3 : 5; if (id) D.seek[id] = (D.seek[id] || 0) + 1; else D.more++; D.bolts += bolts; D.plays++; save.put(); return { bolts, sticker: !had && i >= 0 && this.seekPlace(i) ? PLACES[i].sticker : null }; },
+  seekDone(id) { const D = save.d, first = id && !D.seek[id], i = PLACES.indexOf(id ? placeOf(id) : null), had = i >= 0 && this.seekPlace(i), bolts = first ? 10 : id ? 3 : 5; this.turnTick(); if (id) D.seek[id] = (D.seek[id] || 0) + 1; else D.more++; D.bolts += bolts; D.plays++; save.put(); return { bolts, sticker: !had && i >= 0 && this.seekPlace(i) ? PLACES[i].sticker : null }; },
   // a quick blink inside one scene, while the set is rebuilt
   async blink(fn) { const id = this.flow, s = this.scene, gone = () => id !== this.flow || s !== this.scene || s.tl.dead; if (gone()) return new Promise(() => {}); await wipe(false); if (gone()) return new Promise(() => {}); fn(); renderer.shadowMap.needsUpdate = true; this.scene.tick(.016); requestAnimationFrame(() => wipe(true)); await this.scene.tl.wait(.25); },
   async play(n, from = 0) {
     const id = ++this.flow, L = LEVELS[n - 1], fresh = !save.d.done[n], ok = () => id === this.flow; this.level = n;
     for (let i = from; i < 3; i++) { let s = await this.swap(() => new Drive(this, L, i)); if (!s || !ok()) return; await s.run(); if (!ok()) return; save.d.plays++; save.put(); if (i === 0) { s = await this.swap(() => new Transform(this, L)); if (!s || !ok()) return; await s.run(); if (!ok()) return; } s = await this.swap(() => new Code(this, L, i)); if (!s || !ok()) return; await s.run(); if (!ok()) return; }
-    const p = await this.swap(() => new Party(this, L, fresh)); if (!p || !ok()) return; const r = await p.run(); if (!ok()) return; if (r === 'again') this.play(n); else if (r === 'star') this.star(n); else this.map(n);
+    const p = await this.swap(() => new Party(this, L, fresh)); if (!p || !ok()) return; const r = await p.run(); if (!ok()) return; if (save.d.turn) return this.turnNext(); if (r === 'again') this.play(n); else if (r === 'star') this.star(n); else this.map(n);
   },
 };
 let wt = 0;
