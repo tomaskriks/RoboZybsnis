@@ -1,6 +1,6 @@
 # Žybsnis
 
-**Current version: 1.9.0** (2 January 2027)
+**Current version: 1.10.1** (2 January 2027)
 
 A game in Lithuanian for children aged 3–7 that teaches first steps in programming and simple physics. It runs in the browser on phones
 and tablets held upright, installs like an app and works offline. Žybsnis is an orange off-road truck that turns into a robot;
@@ -201,7 +201,7 @@ Playthrough tests need Playwright with Chromium and a running preview:
 | `src/game` | `stops.js` order of the levels; `hub.js` title, garage, map, celebration; `drive.js`, `transform.js` |
 | | robot levels: `levels.js` every puzzle, `sim.js` the rules, `code.js` how a puzzle runs, `arenas.js` their sets |
 | | workshops: `shops.js` tasks and rules, `shop.js` how one runs, `rig*.js` their sets |
-| `src/seek` | the searching mode: `places.js` the 60 levels, `level.js` boxes, sentences and the check for arguable things, `words.js` names, `groups.js` what belongs to which group, `sets/` the 188 drawings, `rooms/` the places, `cast.js` and `figures.js` Žybsnis, Jonė and Rokas, `stage.js` how a level runs, `ground.js` how things stand, lie, grow or hover in a place, `map.js`, `talk.js` the device's voice |
+| `src/seek` | the searching mode: `places.js` the 60 levels, `level.js` boxes, sentences and the check for arguable things, `words.js` names, `aloud.js` how the phone's voice has to read some of them, `groups.js` what belongs to which group, `sets/` the 188 drawings, `rooms/` the places, `cast.js` and `figures.js` Žybsnis, Jonė and Rokas, `stage.js` how a level runs, `ground.js` how things stand, lie, grow or hover in a place, `map.js`, `talk.js` the device's voice |
 | `src/ui` | `panel.js` command blocks, `tray.js` workshop parts, `press.js` touch handling, `hud.js` buttons and sheets, `parents.js` settings, `who.js` players, `icons.js`, `style.css` |
 | `src/lines.js` | every spoken line |
 | `public/voice` | recorded lines, packed in one file |
@@ -217,6 +217,11 @@ Draw it in one of `src/seek/sets/` (`kind: [width, height, draw(colour), colours
 tipped over; list it there if it hovers, grows, rolls or must stay upright. Solid, round things (`ROUND`) lie on their side with their whole volume;
 what is really thin is pressed flat to the floor, and thick flat things get sides (`FLATTEN`: depth left, thickness). What looks quite different on its side
 has a second drawing in `lying.js`, as a solid seen from above at a slant, in three directions (the helpers are in `solid.js`; `CAST` = has a shadow of its own shape).
+
+### A word the phone's voice says badly
+
+Write it in `src/seek/aloud.js` the way the voice has to read it (split, with other letters, a syllable in capitals), one spelling for each of its three forms.
+The screen keeps the normal word. Only an ear can judge it, on the device the children use: every voice reads differently.
 
 ### Changing a spoken line
 
@@ -237,6 +242,8 @@ Newest first.
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.10.1 | 2027-01-02 | *Avalynė*, *dėlionės detalė* and five "box full" words sound better too |
+| 1.10.0 | 2027-01-02 | Ieškotojai: 24 words sound better with the phone's voice; *Avalynė* instead of *Batai*, *dėlionės detalė* instead of *dėlionė* |
 | 1.9.0 | 2027-01-02 | For each child: Ieškotojai without dark levels (*Be tamsos*) |
 | 1.8.0 | 2027-01-02 | For each child: how many things there are in Ieškotojai (*Mažai*, *Daugiau*, *Daug*), and whether stars and *O kas, jeigu?* are offered during a limited turn. Levels with many things are laid out three times faster |
 | 1.7.0 | 2027-01-01 | Ieškotojai: one look for everything: boxes, vehicles and round things are gentle solids seen a little from above and from the right (they were a mix of flat and solid). New rules for the mess: things never share a spot, nothing stands on something flat, long things lie with both ends on the floor, light and shadows always from the same side, soil and grass only where they belong, nothing seems to stand on another thing's head, neighbours lie differently. Wide places no longer look like two halves of a mirror |

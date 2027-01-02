@@ -51,7 +51,7 @@ export const WORDS = {
   pyramid: ['piramidė', 'piramidės', 'piramides', 'f'],
   duck: ['guminis ančiukas', 'guminiai ančiukai', 'guminius ančiukus', 'm'],
   balloon: ['balionas', 'balionai', 'balionus', 'm'],
-  puzzle: ['dėlionė', 'dėlionės', 'dėliones', 'f'],
+  puzzle: ['dėlionės detalė', 'dėlionės detalės', 'dėlionės detales', 'f'],
   dino: ['dinozauras', 'dinozaurai', 'dinozaurus', 'm'],
   gift: ['dovana', 'dovanos', 'dovanas', 'f'],
   clock: ['žadintuvas', 'žadintuvai', 'žadintuvus', 'm'],

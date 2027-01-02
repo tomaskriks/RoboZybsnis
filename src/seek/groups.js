@@ -1,11 +1,11 @@
 // What a box can ask for besides one kind of thing.
-// t: name on the box. a: after "Surask" (many). g: m or f. Clues start with "viską," and have no gender.
+// t: name on the box. a: after "Surask" (many). g: m or f; one: a single word for all of it (visa avalynė). Clues start with "viską," and have no gender.
 // yes: surely belongs. may: somebody could argue that it belongs, so such a thing is never in the picture
 // while this box is asked for (two independent judges went through all things for every box).
 const G = {
   tools: ['Įrankiai', 'įrankius', 'm', 'wrench hammer driver saw pliers drill', 'brush roller shovel rake scissors nail bolt nut key spray torch magnet barrow fork spoon glue watercan compass bucket stopwatch axe tape pencil marker hardhat binoculars'],
   clothes: ['Drabužiai', 'drabužius', 'm', 'shirt trousers jumper jacket dress sock', 'raincoat scarf winterhat cap glove boot sneaker sandal slipper glasses helmet hardhat crown backpack'],
-  shoes: ['Batai', 'batus', 'm', 'boot sneaker sandal slipper', ''],
+  shoes: ['Avalynė', 'avalynę', 'one', 'boot sneaker sandal slipper', ''],
   toys: ['Žaislai', 'žaislus', 'm', 'teddy doll blocks top pyramid duck puzzle', 'car bus tractor excavator dumper mixer crane firetruck police ambulance racecar train ball robot rocket kite balloon robodog football basketball tennis skateboard scooter bicycle plane heli sailboat hotair ufo crown drum piano maraca trumpet guitar bell book cat dog rabbit alien astronaut dino bucket shovel gift tent flag magnet palette cone'],
   fruit: ['Vaisiai', 'vaisius', 'm', 'apple banana pear orange lemon pineapple', 'strawberry cherry blueberry tomato pumpkin pepper cucumber corn acorn'],
   berries: ['Uogos', 'uogas', 'f', 'strawberry cherry blueberry', 'tomato'],

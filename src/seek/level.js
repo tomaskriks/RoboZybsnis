@@ -20,15 +20,16 @@ export function box(spec, n = 4, i = 0) {
 export const rounds = L => (L.mode === 'pairs' ? [[{ spec: 'pairs', key: 'pairs', n: L.n, name: 'Poros', kinds: L.rounds[0][0].split(','), yes: [], may: [], color: '#8f5bd8' }]] : L.rounds.map((R, r) => { const B = R.map((s, i) => box(s, L.n, r * 3 + i)); if (B.some(b => b.key !== B[0].key)) for (const b of B) if (b.tone && !b.all) b.name = up(b.many); return B; }));
 // a comma before „ir“ only closes a clause; „taures ir medalius“ inside a list is two more things in the list
 const join = L => { const a = L.flatMap(x => (x.includes(',') ? [x] : x.split(' ir '))); return a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')}${a.at(-2).includes(',') ? ',' : ''} ir ${a.at(-1)}`; };
+const EVERY = { m: ['Visi', 'visus'], f: ['Visos', 'visas'], one: ['Visa', 'visą'] };
 // what Rokas says for the boxes that are still open
 export function ask(B) {
   if (!B.length) return ''; if (B[0].key === 'pairs') return 'Surask poras! Paliesk du vienodus daiktus.';
-  if (B.length === 1) { const b = B[0]; return b.g ? `Surask ${b.g === 'f' ? 'visas' : 'visus'} ${b.a}!` : `Surask ${b.a}!`; }
+  if (B.length === 1) { const b = B[0]; return b.g ? `Surask ${EVERY[b.g][1]} ${b.a}!` : `Surask ${b.a}!`; }
   if (B.every(b => b.tone && b.key === B[0].key)) return `Surask ${join(B.map(b => b.bare))} ${B[0].noun}!`;
   return `Surask ${join([...B].sort((a, b) => !!b.g - !!a.g || a.a.includes(',') - b.a.includes(',')).map(b => b.a))}!`;
 }
 const IN = { crate: 'dėžėje', case: 'lagamine', basket: 'krepšyje' }, ALL = { helpers: 'Visos mašinos su švyturėliais', prizes: 'Visos taurės ir medaliai' };
-export const full = (b, into = 'crate') => (b.key === 'pairs' ? 'Visos poros surastos!' : b.g ? `${b.g === 'f' ? 'Visos' : 'Visi'} ${b.many || b.name.toLowerCase()} jau ${IN[into]}!` : `${ALL[b.key] || b.a.replace(/^viską/, 'Viskas') + ','} jau ${IN[into]}!`);
+export const full = (b, into = 'crate') => (b.key === 'pairs' ? 'Visos poros surastos!' : b.g ? `${EVERY[b.g][0]} ${b.many || b.name.toLowerCase()} jau ${IN[into]}!` : `${ALL[b.key] || b.a.replace(/^viską/, 'Viskas') + ','} jau ${IN[into]}!`);
 // Problems of a level: a thing that fits, or could be said to fit, a box it isn't meant for; look-alikes; missing drawings or colours.
 export function problems(L) {
   const R = rounds(L), out = []; if (L.mode === 'pairs') { const have = variants(R[0][0].kinds).length; if (have < L.n) out.push(`only ${have} different things for ${L.n} pairs`); return out; }
