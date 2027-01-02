@@ -1,6 +1,6 @@
 # Žybsnis
 
-**Current version: 1.5.1** (1 January 2027)
+**Current version: 1.7.0** (1 January 2027)
 
 A game in Lithuanian for children aged 3–7 that teaches first steps in programming and simple physics. It runs in the browser on phones
 and tablets held upright, installs like an app and works offline. Žybsnis is an orange off-road truck that turns into a robot;
@@ -68,12 +68,13 @@ time or three. There is no clock and nothing can be lost.
 
 - **Opening:** one path from level 1 to 60, each level opens the next. What a player has already finished stays open. After all 60, *Staigmenos* makes a new mix every time.
 - **Levels in a place:** 1 and 2 one box at a time, 3 three boxes, 4 colours (first "everything red", later
-  "red helmets, green tractors"), 5 something else (no electricity, pairs, a shopping basket),
+  "red helmets, green tractors"), 5 something else (no electricity, pairs, a shopping basket); in later places these kinds also turn up at other numbers,
   6 the biggest (see below).
 - **Difficulty:** from 9 things in level 1 to 63 in level 60. Each place starts with a breather, but never easier than the place before; from level 43 even the first ones have three boxes.
 - **Level 6 of a place** is the biggest: packing suitcases, or a place two or three screens wide that is dragged with a finger. Later places ask for more and for groups of things.
-- **No electricity** (levels 5, 47, 53, 59): a finger moves the light of a torch. Every battery found makes the place a little lighter, the last one
-  brings the lamps back, and the rest is searched in the light.
+- **No electricity** (levels 5, 32, 47, 59): a finger moves the light of a torch. Every battery found makes the place a little lighter, the last one
+  brings the lamps back, and the rest is searched in the light. Level 53 is a night in the camp and stays dark.
+- **Pairs:** levels 11, 35, 46 and 58.
 - **Help:** after a tap on a box the things that fit rise out of it for a moment. After 8 quiet seconds Rokas repeats the task, after 12 a thing lights up and he points at it.
 - **Fair mess:** what is asked for never lies under something that has to wait, and no thing in the picture could be argued to fit another box.
 - **Rewards:** bolts for every level, and a sticker for the truck's doors for every finished place.
@@ -204,7 +205,8 @@ Draw it in one of `src/seek/sets/` (`kind: [width, height, draw(colour), colours
 `words.js`, and put it in every group of `groups.js` where it belongs or *could be said to belong* ("may"). Then use it in `places.js` and run
 `node test/seek.test.mjs`, which refuses a level where something could be argued about. `ground.js` decides how it lies: most things stand or are
 tipped over; list it there if it hovers, grows, rolls or must stay upright. Solid, round things (`ROUND`) lie on their side with their whole volume;
-what is really thin is pressed flat to the floor, and thick flat things get an edge (`FLATTEN`: depth left, thickness).
+what is really thin is pressed flat to the floor, and thick flat things get sides (`FLATTEN`: depth left, thickness). What looks quite different on its side
+has a second drawing in `lying.js`, as a solid seen from above at a slant, in three directions (the helpers are in `solid.js`; `CAST` = has a shadow of its own shape).
 
 ### Changing a spoken line
 
@@ -225,6 +227,11 @@ Newest first.
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.7.0 | 2027-01-01 | Ieškotojai: one look for everything: boxes, vehicles and round things are gentle solids seen a little from above and from the right (they were a mix of flat and solid). New rules for the mess: things never share a spot, nothing stands on something flat, long things lie with both ends on the floor, light and shadows always from the same side, soil and grass only where they belong, nothing seems to stand on another thing's head, neighbours lie differently. Wide places no longer look like two halves of a mirror |
+| 1.6.3 | 2027-01-01 | Ieškotojai: the canister has a top for its handles to stand on, and a side |
+| 1.6.2 | 2027-01-01 | Ieškotojai: all 188 drawings checked for parts that point the wrong way; scooter, bicycle, skateboard, marker, ufo and about fifteen others redrawn |
+| 1.6.1 | 2027-01-01 | Ieškotojai: a lying bicycle and scooter have a handlebar on both sides, a rake rests on teeth bent down at a right angle |
+| 1.6.0 | 2027-01-01 | Ieškotojai: things on their side have their own solid drawings (wheels, headphones, cones, overturned cars…), thick things have sides in their own colour, nothing balances any more. Level order evened out after a review of all 60 |
 | 1.5.1 | 2027-01-01 | Limited turns: changing the child clears a used-up turn, and about an unfinished one the grown-up is asked |
 | 1.5.0 | 2027-01-01 | Limited turns (*Ribotas žaidimas*): a child plays as many levels as a grown-up allows, then the game locks until the next turn |
 | 1.4.1 | 2027-01-01 | Ieškotojai is one path from 1 to 60 with a rising difficulty; wide places move exactly as far as the finger and stop with it |

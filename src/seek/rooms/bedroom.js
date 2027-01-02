@@ -9,7 +9,7 @@ export default (h, top, bare) => {
 ${r(0, 0, 1000, F + 10, '#fbeed0')}${times(10, i => r(i * 104 - 20, 0, 52, F, '#f7e5bd'))}
 <g clip-path="url(#bedroomD${h})">${r(530, y(.04), 460, a * .52, `url(#bedroomK${h})`)}${cloud(590, y(.13), 1)}${cloud(850, y(.1), .8)}
 ${p(`M520 ${y(.37)}Q640 ${y(.27)} 780 ${y(.33)}T1000 ${y(.3)}V${F}H520Z`, '#bfe3ab')}${r(520, y(.36), 480, 12, '#f4eee2')}${r(520, y(.4), 480, 12, '#f4eee2')}${times(12, i => p(`M${528 + i * 40} ${y(.43)}V${y(.345)}l12 -14l12 14V${y(.43)}Z`, '#fdf9f0', 'stroke="#d8cdb8" stroke-width="2"'))}
-${r(520, y(.425), 480, a * .14, '#a3d88f')}${p(`M640 ${y(.425)}H870L1010 ${F}H510Z`, '#d9d1c9')}${line(`M600 ${y(.462)}H912M560 ${y(.505)}H960`, '#c6bcb2', 3)}<ellipse cx="757" cy="${G - 4}" rx="${Z * .54}" ry="${Z * .075}" fill="#4f4a45" opacity=".24"/></g>
+${r(520, y(.425), 480, a * .14, '#a3d88f')}${p(`M640 ${y(.425)}H870L1010 ${F}H510Z`, '#d9d1c9')}${line(`M600 ${y(.462)}H912M560 ${y(.505)}H960`, '#c6bcb2', 3)}<ellipse cx="757" cy="${G - 4}" rx="${Math.min(194, Z * .47)}" ry="${Z * .075}" fill="#4f4a45" opacity=".24"/></g>
 ${p(`M530 ${F}V${y(.05)}H985V${F}`, 'none', 'stroke="#d9c7a6" stroke-width="18"')}${p(`M530 ${F}V${y(.05)}H985V${F}`, 'none', 'stroke="#fffaf0" stroke-width="12"')}
 ${r(0, F - 18, 520, 20, '#fffaf0', 0, 'stroke="#dccba9" stroke-width="2"')}
 <g clip-path="url(#bedroomG${h})">${r(0, F, 1000, h - F, `url(#bedroomF${h})`)}${line(times(17, i => `M${500 + (i - 8) * 75} ${F}L${500 + (i - 8) * 75 * (h - V) / (F - V)} ${h}`), '#d9bd98', 3)}${line(times(14, i => { const m = (i * 5) % 14 - 7, q = F + (h - F) * (.08 + (i * .37) % .85), w = 75 * (q - V) / (F - V); return `M${500 + m * w} ${q}h${w}`; }), '#d9bd98', 3)}</g>
@@ -24,5 +24,5 @@ ${p(`M62 ${b + 12}Q54 ${b - 40} 76 ${b - 40}Q110 ${b - 46} 142 ${b - 38}Q160 ${b
 ${r(466, y(.475), 28, y(.645) - y(.475), '#e6c296', 10, `stroke="${E}" stroke-width="3"`)}`}
 <ellipse cx="540" cy="${y(.85)}" rx="400" ry="${a * .105}" fill="#f2cdd0" stroke="#dcabb0" stroke-width="4"/><ellipse cx="540" cy="${y(.85)}" rx="330" ry="${a * .084}" fill="#f8dfdf"/><ellipse cx="540" cy="${y(.85)}" rx="230" ry="${a * .056}" fill="#f2cdd0"/>
 <ellipse cx="505" cy="${y(.718)}" rx="95" ry="17" fill="#5b4632" opacity=".2"/>`);
-  return { svg, ground: () => 'hard', ledge: ['bench', 236, .3], truck: [757, G, Z * .92], guide: [505, y(.722), Math.min(345, a * .205)], rows: [[55, 465, s1 + 3], [55, 465, s2 + 3], [170, 455, b + 10]], floor: () => [80, 920, y(.62), h - 90, x => x < 690 ? y(.755) : y(.64)] };
+  return { svg, ground: () => 'hard', ledge: ['bench', 236, .3], truck: [757, G, Math.min(358, Z * .86)], guide: [505, y(.722), Math.min(345, a * .205)], rows: [[55, 465, s1 + 3], [55, 465, s2 + 3], [170, 455, b + 10]], floor: () => [80, 920, y(.62), h - 90, x => x < 690 ? y(.755) : y(.64)] };
 };

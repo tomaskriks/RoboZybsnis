@@ -1,8 +1,9 @@
 // Rules of the searching mode, without a browser: node test/seek.test.mjs
-import assert from 'node:assert'; import { PLACES, COUNT, levelOf, placeOf } from '../src/seek/places.js'; import { problems, rounds, ask, full, endless, variants } from '../src/seek/level.js'; import { ITEMS, KINDS, svgOf } from '../src/seek/items.js'; import { WORDS } from '../src/seek/words.js'; import { GROUPS } from '../src/seek/groups.js';
+import assert from 'node:assert'; import { PLACES, COUNT, levelOf, placeOf } from '../src/seek/places.js'; import { problems, rounds, ask, full, endless, variants } from '../src/seek/level.js'; import { ITEMS, KINDS, svgOf } from '../src/seek/items.js'; import { LYING, lyingOf } from '../src/seek/lying.js'; import { WORDS } from '../src/seek/words.js'; import { GROUPS } from '../src/seek/groups.js';
 let n = 0; const ok = (v, m) => { assert.ok(v, m); n++; };
 ok(PLACES.length === 10 && PLACES.every(P => P.levels.length === 6) && COUNT === 60, 'ten places, six levels each');
 for (const k of KINDS) { ok(WORDS[k]?.length === 4, `words of ${k}`); ITEMS[k][3].forEach((_, c) => { const s = svgOf(k, c, 2); ok(s.startsWith('<svg') && !/NaN|undefined/.test(s), `drawing of ${k} ${c}`); }); }
+for (const k in LYING) ITEMS[k][3].forEach((_, c) => { for (const v of [0, 1, 2]) ok(!/NaN|undefined/.test(lyingOf(k, c, v)), `lying ${k} ${c} ${v}`); });
 for (const [k, g] of Object.entries(GROUPS)) for (const q of [...g.yes, ...g.may]) ok(ITEMS[q], `${k}: ${q} is drawn`);
 const fine = (L, name) => { assert.deepEqual(problems(L), [], name); for (const B of rounds(L)) { ok(B.length === 1 || B.length === 3, `${name}: one or three boxes`); const s = ask(B); ok(/^Surask .+[!.]$/.test(s) && !/undefined|,,| ,/.test(s), `${name}: ${s}`); for (const b of B) { ok(b.n > 0 && b.name && !/undefined/.test(full(b, L.into)), name); } ok(new Set(B.map(b => b.color)).size === B.length, `${name}: every box its own colour`); } };
 for (let i = 1; i <= COUNT; i++) { const L = levelOf(i); fine(L, `level ${i} ${placeOf(i).id}`); ok([undefined, 2, 3].includes(L.wide), `level ${i} width`); ok(!(L.wide && L.mode), `level ${i}: a wide place is dragged, so no torch`); }
