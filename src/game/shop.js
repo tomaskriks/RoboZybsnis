@@ -8,7 +8,7 @@ export class Shop extends Scene {
     super(game); this.W = W; this.idx = idx; this.free = free; const T = this.T = THEMES[W.theme], r = rng(W.key.length * 31 + W.key.charCodeAt(0)); this.world = backdrop(this.s, T, r); this.s.add(ground(T)); this.r = r;
     if (W.key !== 'find') { const k = new Kit(), wet = !!T.water; if (!wet) { (W.key === 'length' ? [-9.5, -5.5, 5.5, 9.5] : [-9.5, -5, 0, 5, 9.5]).forEach((x, i) => decorate(k, T, r, x + r.r(-.6, .6), -9 - (i % 2) * 2, true)); [-7.5, -4.6, 4.6, 7.5].forEach((x, i) => decorate(k, T, r, x, -6 - i % 2, false)); } [-13, -6.5, 6.5, 13].forEach(x => decorate(k, T, r, x + r.r(-1, 1), -16, true)); this.s.add(k.mesh(MAT.toy, true, true)); }
     const h = this.hero = this.actor(new Hero(PAINTS[save.d.paint].c)); h.setRobot(1); this.jone = this.actor(new Jone(-1)).noShadow();
-    this.hud = new Hud({ home: () => game.askHome(), repeat: () => this.repeat(), pips: idx === 3 || free ? 0 : W.n }); this.hud.stage(idx);
+    this.hud = new Hud({ home: () => game.askHome(), repeat: () => this.repeat(), pips: idx === 3 || (free && !save.d.turn) ? 0 : W.n }); this.hud.stage(idx);
     this.tray = new Tray(document.getElementById('panel'), { go: () => this.go(), step: d => this.change({ kind: 'step', d }), part: (id, at) => this.change({ kind: 'part', id, at }), undo: at => this.change({ kind: 'undo', at }), pad: id => this.beat(id), listen: () => this.listen(), draw: v => { this.idle = 0; this.rig.draw(v); }, fire: v => { this.plan = v; this.go(); }, touch: () => this.touched(), name: id => this.nameIt(id) });
     onCanvas(this, { pointerdown: e => { this.touched(); if (this.state === 'hunt') return near(e, this.jone) ? this.repeat() : this.hunted(e); if (this.state !== 'edit') return; const g = W.kind === 'pull' && this.rig.grip(e); if (g) return this.tray.pullFrom(e, g); if (W.kind === 'seek') { const q = this.rig.poke(e); return q ? this.seek(q) : this.pet(e); } const m = this.rig.poke(e); if (m) return m.kind === 'pad' ? this.beat(m.id) : this.change(m); const A = this.rig.agu; if (pickAt(e, [A]) || (!this.pet(e) && near(e, A))) this.squeeze(A); } }); this.setup(idx); music.play(W.song, true);
   }
@@ -37,7 +37,7 @@ export class Shop extends Scene {
   resume() { this.intro = false; if (this.state === 'edit' && this.used !== null) this.ask(); else if (this.state === 'hunt') this.repeat(); }
   async run() {
     const last = this.idx === 3 ? 3 : this.W.n - 1; await this.arrive();
-    if (this.free) for (;;) { await this.round(); this.again = true; await this.game.blink(() => this.setup(Math.floor(Math.random() * this.W.n))); } // "What if?": no end, leave by the home button
+    if (this.free) for (let n = 1; ; n++) { await this.round(); if (save.d.turn && n >= this.W.n) { this.game.whatDone(); return true; } this.again = n; this.hud.stage(n); await this.game.blink(() => this.setup(Math.floor(Math.random() * this.W.n))); } // "What if?": no end, leave by the home button. During a limited turn it is as long as the workshop itself, then it counts as one level
     for (let i = this.idx; ; i++) { if (i > this.idx) await this.game.blink(() => this.setup(i)); await this.round(); if (i >= last) return true; }
   }
   // he jumps in, turns his empty back to us, and the tool for this job snaps on
@@ -140,7 +140,7 @@ export class Shop extends Scene {
   }
   async success() {
     music.hush(false);
-    const last = this.idx === 3 || this.idx === this.W.n - 1, W = this.W, h = this.hero; this.state = 'won'; const fresh = !this.free && !save.d.shop[W.key]; if (!this.free) this.game.solvedShop(W, this.idx, last); voice.stop(); this.sfx('okay'); this.hud.stage(this.idx + 1); await this.rig.win(this.plan); this.sfx('win'); const p = h.position.clone(); this.fx.confetti(p.clone().add(new THREE.Vector3(0, 2, 1)), 70); this.tray.show(false); { const a = view.panel; this.tl.to(.5, k => { view.panel = a * (1 - k); applyOffset(); }); view.panel = 0; const s = this.shot(); view.panel = a; this.cam.go(this.tl, s, .5); }
+    const last = this.idx === 3 || this.idx === this.W.n - 1, W = this.W, h = this.hero; this.state = 'won'; const fresh = !this.free && !save.d.shop[W.key]; if (!this.free) this.game.solvedShop(W, this.idx, last); voice.stop(); this.sfx('okay'); this.hud.stage(this.free ? (this.again || 0) + 1 : this.idx + 1); await this.rig.win(this.plan); this.sfx('win'); const p = h.position.clone(); this.fx.confetti(p.clone().add(new THREE.Vector3(0, 2, 1)), 70); this.tray.show(false); { const a = view.panel; this.tl.to(.5, k => { view.panel = a * (1 - k); applyOffset(); }); view.panel = 0; const s = this.shot(); view.panel = a; this.cam.go(this.tl, s, .5); }
     const v = this.say(OK[(this.idx + W.key.length) % 4]); const d = dance(h, this, 1); if (!this.free && !last) { await Promise.all([v, d]); this.done(); return; }
     await Promise.all([v, d]); if (W.key === 'bridge' && !this.demoed && fresh) { this.demoed = true; await this.rig.demo(); } this.close = true; await this.rig.joke(); await this.tl.wait(.5); this.close = false; this.done();
   }

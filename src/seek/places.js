@@ -2,7 +2,7 @@
 // (test/seek.test.mjs checks that curve). A level is a list of rounds; a round is the boxes shown together (1 or 3).
 // A box: kind | group | group(kinds to use) | kind:COLOUR, and *n for how many (otherwise the level's n).
 // red(kinds), blue, green, yellow: everything of that colour, whatever it is. Level 4 is about colours: first the colour alone, in later places colour and thing together.
-// mode: pairs (find two the same), dark (a torch follows the finger). wide: the place is 2 or 3 screens wide, one drags it. roomy: no furniture and much more floor, everything at the same scale. into: what the things are put in.
+// mode: pairs (find two the same), dark (a torch follows the finger). wide: the place is 2 or 3 screens wide, one drags it. roomy: no furniture and much more floor, everything at the same scale. into: what the things are put in. plus: one more kind for the pairs when a child gets more things (grade in level.js).
 // sticker: the drawing he gets for the garage once all six are done.
 const L = (n, rounds, more) => ({ n, rounds: rounds.split(' / ').map(r => r.trim().split(' ')), ...more });
 export const PLACES = [
@@ -12,7 +12,7 @@ export const PLACES = [
     L(3, 'tyre helmet battery / spring*2 cone*2 bucket*2 / tools*2 cap*2 bulb*2', { roomy: true })] },
   { id: 'bedroom', sticker: ['teddy', 0], name: 'Vaikų kambarys', color: '#e9559b', hi: 'Kambaryje tikra netvarka!', done: 'Kambarys sutvarkytas!', levels: [
     L(4, 'teddy / sock / book'), L(4, 'clock / cup / shoes / gift'), L(3, 'pencil lamp sock / toys shoes scissors'),
-    L(5, 'green(sock,balloon,book,shirt,backpack) / red(sock,balloon,book,dress,backpack) / blue(sock,balloon,book,shirt,trousers) / yellow(sock,balloon,book,puzzle,shirt)', { roomy: true }), L(8, 'sock,glove,slipper', { mode: 'pairs' }),
+    L(5, 'green(sock,balloon,book,shirt,backpack) / red(sock,balloon,book,dress,backpack) / blue(sock,balloon,book,shirt,trousers) / yellow(sock,balloon,book,puzzle,shirt)', { roomy: true }), L(8, 'sock,glove,slipper', { mode: 'pairs', plus: 'cap' }),
     L(3, 'shoes hats(cap,winterhat) book / clothes sketch(pencil,marker) gift / toys cup umbrella', { roomy: true, into: 'case', hi: 'Ruošiamės į kelionę! Kraunamės lagaminus!', done: 'Lagaminai sukrauti!' })] },
   { id: 'kitchen', sticker: ['pizza', 0], name: 'Virtuvė', color: '#ff8a1f', hi: 'Virtuvėje viskas susimaišė!', done: 'Virtuvė sutvarkyta!', levels: [
     L(4, 'apple / cup / carrot / pizza'), L(5, 'egg / spoon / veg(carrot,cucumber,cabbage,pepper) / fruit(apple,banana,pear,pineapple)'), L(4, 'spoon egg pizza / fruit(banana,pear,orange,apple) dishes sweets(candy,cookie,cake,icecream)'),
@@ -28,7 +28,7 @@ export const PLACES = [
     L(5, 'flowers bugs(bee,butterfly) watercan / berries birdhouse shovel / animals(cat,dog,rabbit,hedgehog) veg(carrot,cabbage,cucumber,pumpkin) acorn', { wide: 2, roomy: true })] },
   { id: 'lab', sticker: ['robot', 0], name: 'Robotų dirbtuvės', color: '#8f5bd8', hi: 'Robotai viską išmėtė!', done: 'Dirbtuvės sutvarkytos!', levels: [
     L(5, 'robot / bolt / magnet / headphones'), L(6, 'battery / gear / spring / bulb', { mode: 'dark', power: true, beam: 1, hi: 'Dingo elektra! Reikia baterijų!' }), L(5, 'robot camera battery / tools(wrench,hammer,saw,pliers) light(bulb,lamp) gear', { roomy: true }),
-    L(4, 'robot:RED headphones:BLUE car:GREEN / robot:BLUE headphones:GREEN car:RED / robot:GREEN headphones:RED car:BLUE', { roomy: true }), L(11, 'robot,rocket,gear,bulb', { mode: 'pairs' }),
+    L(4, 'robot:RED headphones:BLUE car:GREEN / robot:BLUE headphones:GREEN car:RED / robot:GREEN headphones:RED car:BLUE', { roomy: true }), L(11, 'robot,rocket,gear,bulb', { mode: 'pairs', plus: 'car' }),
     L(5, 'robot battery gear / bolt magnet spring / tools(wrench,hammer,saw,pliers) bulb headphones', { wide: 2 })] },
   { id: 'beach', sticker: ['crab', 0], name: 'Paplūdimys', color: '#1fa7c9', hi: 'Paplūdimyje pilna daiktų!', done: 'Paplūdimys sutvarkytas!', levels: [
     L(5, 'shell / crab / ball / lifebuoy'), L(6, 'sea / glasses / sandal / balls(ball,football)'), L(5, 'sailboat anchor fruit(orange,banana,pineapple,pear) / turtle shell glasses', { roomy: true }),

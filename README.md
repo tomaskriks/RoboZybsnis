@@ -1,6 +1,6 @@
 # Žybsnis
 
-**Current version: 1.7.0** (1 January 2027)
+**Current version: 1.9.0** (2 January 2027)
 
 A game in Lithuanian for children aged 3–7 that teaches first steps in programming and simple physics. It runs in the browser on phones
 and tablets held upright, installs like an app and works offline. Žybsnis is an orange off-road truck that turns into a robot;
@@ -71,6 +71,11 @@ time or three. There is no clock and nothing can be lost.
   "red helmets, green tractors"), 5 something else (no electricity, pairs, a shopping basket); in later places these kinds also turn up at other numbers,
   6 the biggest (see below).
 - **Difficulty:** from 9 things in level 1 to 63 in level 60. Each place starts with a breather, but never easier than the place before; from level 43 even the first ones have three boxes.
+- **How many things**, chosen by a grown-up for each child (*Ieškotojai: kiek daiktų?*, in the window of the player and in that of limited turns): *Mažai* is the path
+  described here, made for a three-year-old; with *Daugiau* it goes from 12 to 81 things, with *Daug* from 15 to 99. The levels, their order and the progress stay the
+  same; where one screen gets too small, the place gets wider. Without electricity everything stays on one screen, but with *Daug* the torch is smaller.
+- **Without dark levels**, also for each child (*Ieškotojai: tamsūs lygiai*, in the same two windows): with *Be tamsos* levels 5, 32, 47, 53 and 59 have the same things, but
+  in the light. The numbers of the levels and the progress stay the same.
 - **Level 6 of a place** is the biggest: packing suitcases, or a place two or three screens wide that is dragged with a finger. Later places ask for more and for groups of things.
 - **No electricity** (levels 5, 32, 47, 59): a finger moves the light of a torch. Every battery found makes the place a little lighter, the last one
   brings the lamps back, and the rest is searched in the light. Level 53 is a night in the camp and stays dark.
@@ -87,6 +92,9 @@ For children who share one device. Hold the hourglass on the title screen for tw
 both) and the number of levels (1 to 30).
 
 - During the turn there is only the next level: no map, garage, settings or other players. Every finished level counts, an unfinished one doesn't.
+- *Žvaigždės ir „O kas, jeigu?“*: off, a finished level of Kodo kelionė leads only to the next one; on, the child may also take the star or play *O kas, jeigu?*.
+  The star belongs to the level just finished and doesn't count, even after the last one. *O kas, jeigu?* has as many tasks as the workshop then, and counts as one level.
+  Each child has their own choice, it is kept for the next time.
 - After the last one the title screen says *Viskas!* and stays locked, also after a restart. Two seconds on the lock open the same window again, with
   the next child already suggested.
 - Changing the child clears a used-up turn, so nobody comes back to an old lock. If some levels were left, the window asks when that child is picked
@@ -178,6 +186,8 @@ Playthrough tests need Playwright with Chromium and a running preview:
     node test/first.mjs phone        # a new player, taps only
     node test/hints.mjs phone 1,2,3  # help after repeated mistakes
     node test/turns.mjs http://localhost:4173/ phone  # limited turns: hold, play, lock, restart, next child
+    node test/extras.mjs http://localhost:4173/ phone "" shop  # what each child gets: shop, robot (stars, "what if") or amount (how many things)
+    HARD=2 node test/seek.mjs http://localhost:4173/ phone 1 4  # searching levels with many things (1: more); LIT=1: no dark ones
     node test/update.mjs dist phone  # the update button: old and new version, slow, failed and no internet (needs only a build)
     node test/shots.mjs OUT phone …  # screenshots
 
@@ -227,6 +237,8 @@ Newest first.
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.9.0 | 2027-01-02 | For each child: Ieškotojai without dark levels (*Be tamsos*) |
+| 1.8.0 | 2027-01-02 | For each child: how many things there are in Ieškotojai (*Mažai*, *Daugiau*, *Daug*), and whether stars and *O kas, jeigu?* are offered during a limited turn. Levels with many things are laid out three times faster |
 | 1.7.0 | 2027-01-01 | Ieškotojai: one look for everything: boxes, vehicles and round things are gentle solids seen a little from above and from the right (they were a mix of flat and solid). New rules for the mess: things never share a spot, nothing stands on something flat, long things lie with both ends on the floor, light and shadows always from the same side, soil and grass only where they belong, nothing seems to stand on another thing's head, neighbours lie differently. Wide places no longer look like two halves of a mirror |
 | 1.6.3 | 2027-01-01 | Ieškotojai: the canister has a top for its handles to stand on, and a side |
 | 1.6.2 | 2027-01-01 | Ieškotojai: all 188 drawings checked for parts that point the wrong way; scooter, bicycle, skateboard, marker, ufo and about fifteen others redrawn |

@@ -37,6 +37,19 @@ export function problems(L) {
     for (const q of all) { if (q.b === b || q.r < r) continue; if (b.all) { if (q.b.tone ? q.b.tone === b.tone : q.b.kinds.some(k => colorsOf(k).includes(b.tone))) out.push(`${b.spec}: ${q.b.spec} has that colour too`); continue; } for (const k of q.b.kinds) { if (k === b.key && b.tone && q.b.tone) { if (b.tone === q.b.tone) out.push(`${b.spec} twice`); } else if (b.yes.includes(k) || b.may.includes(k)) out.push(`${b.spec}: ${k} from ${q.b.spec} fits too`); for (const [x, y] of ALIKE) if ((x === k && b.kinds.includes(y)) || (y === k && b.kinds.includes(x))) out.push(`${b.spec}: looks like ${k} from ${q.b.spec}`); } }
   } return [...new Set(out)];
 }
+// how many things are in the picture
+export const count = L => rounds(L).flat().reduce((a, b) => a + b.n * (b.key === 'pairs' ? 2 : 1), 0);
+// The same level with more things, chosen by a grown-up for each child: hard 0 as it is (made for a three-year-old), 1 more, 2 many. A box gets more of its
+// things; when one screen is too small for them, the furniture goes and then the place gets wider, so it never gets fuller than the fullest easy level.
+const ROOM = 36;
+// lit: no dark levels for this child. The same things are searched for in the light, so the path and its numbers stay.
+export function grade(L, hard = 0, lit = false) {
+  if (lit && L.mode === 'dark') L = { ...L, mode: undefined, power: undefined, beam: undefined, hi: L.place?.hi };
+  if (!hard) return L; const more = most => n => n + Math.min(most, Math.round(n * (hard > 1 ? .8 : .4))), by = f => ({ ...L, n: f(L.n), rounds: L.rounds.map(R => R.map(s => s.replace(/\*(\d+)$/, (_, m) => `*${f(+m)}`))) }), top = hard * 2;
+  if (L.mode === 'pairs') { const kinds = [L.rounds[0][0], L.plus].filter(Boolean).join(','); return { ...L, n: Math.min(more(top)(L.n), variants(kinds.split(',')).length), rounds: [[kinds]] }; }
+  let H = by(more(top)); if (L.mode) { for (let m = top - 1; m && count(H) > ROOM; m--) H = by(more(m)); return { ...H, roomy: L.roomy || count(H) > 28, beam: (L.beam || 1) * (hard > 1 ? .9 : 1) }; } // in the dark nothing is dragged: one screen, but a smaller light
+  const all = count(H), wide = Math.max(L.wide || 1, Math.ceil(all / ROOM)); return { ...H, wide: wide > 1 ? wide : undefined, roomy: L.roomy || all / wide > 24 };
+}
 // after the sixty levels: any place, any boxes that go together
 export function endless(rnd, k) {
   const pick = a => a[Math.floor(rnd() * a.length)], P = pick(PLACES), plain = k % 5 === 4, mode = k % 4 === 3 ? pick(['dark', 'pairs']) : undefined, base = { place: P, mode, hi: P.hi, done: P.done };

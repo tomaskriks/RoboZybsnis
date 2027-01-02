@@ -2,7 +2,7 @@ const KEY = 'burzgis1';
 const SHOP_KEYS = ['find', 'length', 'weight', 'ramp', 'gear', 'float', 'tank', 'sling', 'wire', 'slide', 'pulley', 'beat', 'bridge'];
 // seek: searching levels 1-60, more: surprise levels done, sticker: the place whose sticker he wears. done/star: robot levels 1-9. shop/wstar: workshops by name. open: furthest level that was already open before workshops existed.
 const def = () => ({ done: {}, star: {}, shop: {}, wstar: {}, open: 1, bolts: 0, paint: 0, tool: '', plays: 0, seek: {}, more: 0, sticker: '', turn: null });
-// turn: a limited number of levels set by a grown-up, { track, left, total }, or null. left 0 = locked.
+// turn: a limited number of levels set by a grown-up, { track, left, total }, or null. left 0 = locked. extra (a player's own setting, like unlock): star and "what if" levels are offered during a turn too. hard (a player's own setting too): 0, 1 or 2, how many things there are in the searching levels; lit: no dark ones.
 const TRACK = ['code', 'seek', 'both'], turnOf = t => (t && typeof t === 'object' && TRACK.includes(t.track) && Number.isInteger(t.total) && t.total >= 1 && t.total <= 30 ? { track: t.track, total: t.total, left: Math.min(num(t.left, 30), t.total) } : null);
 // Never trust stored data: anything odd falls back to a fresh value, so a damaged save can't stop the game.
 const pick = (o, ok) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([k, v]) => ok(k) && v).map(([k, v]) => [k, +v || 1]));
@@ -15,7 +15,7 @@ const progress = d => { const done = obj(d.done); return { done, star: obj(d.sta
 // Players: each has a name, an animal picture and their own progress. Sound settings belong to the device, "all levels open" to the player.
 export const FACES = ['katinas', 'meskinas', 'anciukas', 'ruoniukas', 'peledziukas', 'karve', 'eziukas', 'peliukas'], MAX = 4;
 const title = v => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 14) : '');
-const player = (d, used = []) => { const P = d && typeof d === 'object' ? d : {}; return { ...progress(P), name: title(P.name), face: FACES.includes(P.face) && !used.includes(P.face) ? P.face : FACES.find(f => !used.includes(f)), unlock: P.unlock === true }; };
+const player = (d, used = []) => { const P = d && typeof d === 'object' ? d : {}; return { ...progress(P), name: title(P.name), face: FACES.includes(P.face) && !used.includes(P.face) ? P.face : FACES.find(f => !used.includes(f)), unlock: P.unlock === true, extra: P.extra === true, hard: [1, 2].includes(P.hard) ? P.hard : 0, lit: P.lit === true }; };
 const load = raw => { // before players existed the whole save was one child's progress: that becomes the first player
   const d = raw && typeof raw === 'object' ? raw : {}, s = d.set && typeof d.set === 'object' ? d.set : {}, list = Array.isArray(d.who) && d.who.length ? d.who.slice(0, MAX) : [{ ...d, unlock: s.unlock }], who = [];
   for (const q of list) who.push(player(q, who.map(x => x.face)));
@@ -32,5 +32,5 @@ export const save = {
   edit(i, name, face) { const p = all.who[i]; p.name = title(name); if (FACES.includes(face) && !all.who.some(q => q !== p && q.face === face)) p.face = face; this.put(); },
   // the last player can't disappear, they start afresh instead
   remove(i) { this.put(); const cur = all.who[all.cur]; all.who.splice(i, 1); if (!all.who.length) all.who.push(player({})); all.cur = Math.max(0, all.who.indexOf(cur)); join(); this.put(); },
-  reset() { const { name, face, unlock } = this.d; all.who[all.cur] = { ...def(), name, face, unlock }; join(); this.put(); },
+  reset() { const { name, face, unlock, extra, hard, lit } = this.d; all.who[all.cur] = { ...def(), name, face, unlock, extra, hard, lit }; join(); this.put(); },
 };
